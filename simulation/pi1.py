@@ -22,6 +22,27 @@ from simulation.components.pir import run_pir
 from simulation.components.uds import run_uds
 
 
+def simulate_all(settings, threads, stop_event):
+    """
+    Simulate all components at once.
+    """
+    print("\nSimulating all components...")
+    try:
+        # Start all simulations
+        run_keypad(settings.get('DMS1', {}), threads, stop_event)
+        run_led(settings.get('DL', {}), threads, stop_event)
+        run_buzzer(settings.get('DB', {}), threads, stop_event)
+        run_uds(settings.get('DUS1', {}), threads, stop_event)
+        run_pir(settings.get('RPIR1', {}), threads, stop_event)
+        run_pir(settings.get('RPIR2', {}), threads, stop_event)
+        run_pir(settings.get('DPIR1', {}), threads, stop_event, True)
+        run_button(settings.get('DS1', {}), threads, stop_event)
+        run_dht(settings.get('RDHT1', {}), threads, stop_event)
+        run_dht(settings.get('RDHT2', {}), threads, stop_event)
+        print("All components are being simulated!")
+    except Exception as e:
+        print(f"Error while simulating all components: {e}")
+
 def menu(settings, threads, stop_event):
     """
     Display a menu to control specific devices.
@@ -36,11 +57,14 @@ def menu(settings, threads, stop_event):
 
     print("5 - RPIR1 - Motion Sensor")
     print("6 - RPIR2 - Motion Sensor")
- 
+    print("7 - DPIR1 - Door Motion Sensor")
+
     print("8 - DS1  - Door Button")
 
     print("9 - RDHT1 - Humidity-Temperature Sensor")
     print("10 - RDHT2- Humidity-Temperature Sensor")
+    print("11 - Simulate All Components")
+
 
     print("X - Exit")
 
@@ -72,6 +96,8 @@ def menu(settings, threads, stop_event):
             run_dht(settings.get('RDHT1', {}), threads, stop_event)
         elif option == "10":
             run_dht(settings.get('RDHT2', {}), threads, stop_event)
+        elif option == "11":  # New option to simulate all components
+            simulate_all(settings, threads, stop_event)
         else:
             print("Invalid option. Please try again.")
 
