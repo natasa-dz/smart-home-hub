@@ -1,0 +1,30 @@
+# Ignoriši virtualno okruženje
+.venv/
+venv/
+
+# Ignoriši JetBrains/IntelliJ IDEA projekte
+.idea/
+
+# Ignoriši sistemske fajlove
+.DS_Store
+Thumbs.db
+
+# Ignoriši Python kompajlirane fajlove
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Ignoriši fajlove sa logovima
+*.log
+
+# Ignoriši privremene fajlove
+*.tmp
+*.swp
+*.swo
+
+# Ignoriši backup fajlove
+*.bak
+*.old
+*.orig
+

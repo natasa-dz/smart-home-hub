@@ -1,0 +1,44 @@
+{
+   "RDHT1": {
+        "simulated": true,
+        "pin": 17
+    },
+   "RDHT2": {
+      "simulated": true,
+      "pin": 1
+  },
+   "RPIR1": {
+      "simulated": true,
+      "pin": 18
+  },
+   "RPIR2": {
+      "simulated": true,
+      "pin": 27
+  },
+  "DPIR1": {
+      "simulated": true,
+      "pin": 22
+  },
+   "DMS1": {
+     "simulated": true,
+     "rows": [25, 8, 7, 1],
+     "columns": [12, 16, 20, 21]
+  },
+   "DB": {
+      "simulated": true,
+      "pin": 24
+  },
+     "DUS1": {
+      "simulated": true,
+      "trigger_pin": 5,
+      "echo_pin": 6
+  },
+   "DL": {
+      "simulated": true,
+      "pin": 12
+  },
+  "DS1": {
+        "simulated": true,
+        "pin": 25
+  }
+}

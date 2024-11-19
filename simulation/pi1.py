@@ -1,0 +1,92 @@
+import threading
+from settings import load_settings
+import time
+from components.dht import run_dht
+from simulation.components.button import run_button
+from simulation.components.buzz import run_buzzer
+from simulation.components.keypad import run_keypad
+from simulation.components.led import run_led
+from simulation.components.pir import run_pir
+from simulation.components.uds import run_uds
+
+
+import threading
+from settings import load_settings
+import time
+from components.dht import run_dht
+from simulation.components.button import run_button
+from simulation.components.buzz import run_buzzer
+from simulation.components.keypad import run_keypad
+from simulation.components.led import run_led
+from simulation.components.pir import run_pir
+from simulation.components.uds import run_uds
+
+
+def menu(settings, threads, stop_event):
+    """
+    Display a menu to control specific devices.
+    """
+    print("\nDevice Control Menu:")
+    print("-----------------------------------------------------------")
+    print("1 - DMS - Door Membrane Switch")
+    print("2 - DL  - Door Light")
+    print("3 - DB  - Door Buzzer")
+
+    print("4 - DUS1 - UltraSonic Door Sensor")
+
+    print("5 - RPIR1 - Motion Sensor")
+    print("6 - RPIR2 - Motion Sensor")
+ 
+    print("8 - DS1  - Door Button")
+
+    print("9 - RDHT1 - Humidity-Temperature Sensor")
+    print("10 - RDHT2- Humidity-Temperature Sensor")
+
+    print("X - Exit")
+
+    while True:
+
+        option = input("\nSelect an option: ").strip().upper()
+        if option == "X":
+            print("Exiting menu...")
+            stop_event.set()
+            break
+
+        elif option == "1":
+            run_keypad(settings.get('DMS1', {}), threads, stop_event)
+        elif option == "2":
+            run_led(settings.get('DL', {}), threads, stop_event)
+        elif option == "3":
+            run_buzzer(settings.get('DB', {}), threads, stop_event)
+        elif option == "4":
+            run_uds(settings.get('DUS1', {}), threads, stop_event)
+        elif option == "5":
+            run_pir(settings.get('RPIR1', {}), threads, stop_event)
+        elif option == "6":
+            run_pir(settings.get('RPIR2', {}), threads, stop_event)
+        elif option == "7":
+            run_pir(settings.get('DPIR1', {}), threads, stop_event, True)
+        elif option == "8":
+            run_button(settings.get('DS1', {}), threads, stop_event)
+        elif option == "9":
+            run_dht(settings.get('RDHT1', {}), threads, stop_event)
+        elif option == "10":
+            run_dht(settings.get('RDHT2', {}), threads, stop_event)
+        else:
+            print("Invalid option. Please try again.")
+
+
+if __name__ == "__main__":
+    print('Starting app\n')
+    settings = load_settings()
+    threads = []
+    stop_event = threading.Event()
+
+    try:
+        menu(settings, threads, stop_event)
+    except KeyboardInterrupt:
+        print("\nStopping app...")
+    finally:
+        stop_event.set()
+        for t in threads:
+            t.join()
