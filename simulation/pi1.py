@@ -78,26 +78,26 @@ def menu(settings, threads, stop_event, mqtt_client):
             break
 
         elif option == "1":
-            run_keypad(settings.get('DMS1', {}), threads, stop_event, mqtt_client)
+            run_keypad(settings.get('DMS1', {}), threads, stop_event, mqtt_client, "test_topic")
         elif option == "2":
-            run_led(settings.get('DL', {}), threads, stop_event, mqtt_client)
+            run_led(settings.get('DL', {}), threads, stop_event, mqtt_client, "test_topic")
         elif option == "3":
-            run_buzzer(settings.get('DB', {}), threads, stop_event, mqtt_client)
+            run_buzzer(settings.get('DB', {}), threads, stop_event, mqtt_client, "test_topic")
         elif option == "4":
-            run_uds(settings.get('DUS1', {}), threads, stop_event, mqtt_client)
+            run_uds(settings.get('DUS1', {}), threads, stop_event, mqtt_client, "test_topic")
         elif option == "5":
-            run_pir(settings.get('RPIR1', {}), threads, stop_event, mqtt_client)
+            run_pir(settings.get('RPIR1', {}), threads, stop_event, mqtt_client, "test_topic")
         elif option == "6":
-            run_pir(settings.get('RPIR2', {}), threads, stop_event, mqtt_client)
+            run_pir(settings.get('RPIR2', {}), threads, stop_event, mqtt_client, "test_topic")
         elif option == "7":
-            run_pir(settings.get('DPIR1', {}), threads, stop_event, True, mqtt_client)
+            run_pir(settings.get('DPIR1', {}), threads, stop_event, mqtt_client, "test_topic", True)
         elif option == "8":
-            run_button(settings.get('DS1', {}), threads, stop_event, mqtt_client)
+            run_button(settings.get('DS1', {}), threads, stop_event, mqtt_client, "test_topic")
             # run_button(settings.get('DS1', {}), threads, stop_event, mqtt_client, "topic")        #primer poziva kad kreiramo topics
         elif option == "9":
-            run_dht(settings.get('RDHT1', {}), threads, stop_event, mqtt_client)
+            run_dht(settings.get('RDHT1', {}), threads, stop_event, mqtt_client, "test_topic")
         elif option == "10":
-            run_dht(settings.get('RDHT2', {}), threads, stop_event, mqtt_client)
+            run_dht(settings.get('RDHT2', {}), threads, stop_event, mqtt_client, "test_topic")
         # elif option == "11":  # New option to simulate all components
         #     simulate_all(settings, threads, stop_event)
         else:

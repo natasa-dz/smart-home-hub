@@ -38,7 +38,7 @@ class PIR(object):
         GPIO.cleanup(self.pin)
 
 
-def run_pir_loop(pir_sensor, delay, callback, stop_event, mqtt_client, mqtt_topic="test_topic"):
+def run_pir_loop(pir_sensor, delay, callback, stop_event, mqtt_client, mqtt_topic):
     """
     Continuously monitor the PIR sensor and execute a callback with its state.
 

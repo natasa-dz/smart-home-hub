@@ -1,7 +1,7 @@
 import random
 import time
 
-def run_button_simulator(delay, callback, stop_event, mqtt_client, mqtt_topic="test_topic"):
+def run_button_simulator(delay, callback, stop_event, mqtt_client, mqtt_topic):
     """
     Simulates the door sensor (button) behavior by cycling through OPEN and CLOSED states.
 

@@ -1,7 +1,7 @@
 import random
 import time
 
-def run_led_simulator(delay, callback, stop_event, mqtt_client, mqtt_topic="test_topic"):
+def run_led_simulator(delay, callback, stop_event, mqtt_client, mqtt_topic):
     """
     Simulates the LED light behavior based on the door state.
 

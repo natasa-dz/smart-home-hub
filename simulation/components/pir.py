@@ -71,7 +71,7 @@ def dpir_callback(state, mqtt_client, mqtt_topic):
     print(f"Published to MQTT: {message}")
 
 
-def run_pir(settings, threads, stop_event,  mqtt_client, mqtt_topic, is_door=False,):
+def run_pir(settings, threads, stop_event,  mqtt_client, mqtt_topic, is_door=False):
     if settings['simulated']:
         # print("\nStarting PIR simulator")
         if is_door:

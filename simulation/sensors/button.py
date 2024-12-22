@@ -43,7 +43,7 @@ class DoorSensor:
         """Clean up the GPIO pin and reset GPIO settings."""
         GPIO.cleanup(self.pin)
 
-def run_button_loop(sensor, delay, callback, stop_event, mqtt_client, mqtt_topic = "test_topic"):
+def run_button_loop(sensor, delay, callback, stop_event, mqtt_client, mqtt_topic):
 
     """
     Monitors a door sensor and triggers a callback based on its state.

@@ -63,7 +63,7 @@ class Keypad:
         GPIO.cleanup(self.row_pins + self.col_pins)
 
 
-def run_keypad_loop(keypad, delay, callback, stop_event, mqtt_client, mqtt_topic = "test_topic"):
+def run_keypad_loop(keypad, delay, callback, stop_event, mqtt_client, mqtt_topic):
     """
     Monitors the keypad and triggers the callback with the pressed key state.
 
