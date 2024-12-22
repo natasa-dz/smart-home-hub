@@ -1,7 +1,7 @@
 import threading
 import time
 
-from simulation.simulators.led import run_led_simulator
+from simulators.led import run_led_simulator
 
 def led_callback(door_state):
     t = time.localtime()

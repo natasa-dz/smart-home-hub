@@ -1,7 +1,7 @@
 import threading
 import time
 
-from simulation.simulators.pir import run_pir_simulator
+from simulators.pir import run_pir_simulator
 
 def pir_callback(state):
     """

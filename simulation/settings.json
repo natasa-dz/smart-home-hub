@@ -1,4 +1,13 @@
 {
+    "MQTT": {
+        "host": "localhost",
+        "port": 1883,
+        "qos": 1
+    },
+
+
+
+
    "RDHT1": {
         "simulated": true,
         "pin": 17

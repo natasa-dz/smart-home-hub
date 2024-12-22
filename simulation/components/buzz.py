@@ -1,7 +1,7 @@
 import threading
 import time
 
-from simulation.simulators.buzz import run_buzzer_simulator
+from simulators.buzz import run_buzzer_simulator
 
 
 def buzz_callback(state):

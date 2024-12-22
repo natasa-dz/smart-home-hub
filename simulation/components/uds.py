@@ -1,5 +1,5 @@
 import threading
-from simulation.simulators.uds import run_uds_simulator
+from simulators.uds import run_uds_simulator
 import time
 
 

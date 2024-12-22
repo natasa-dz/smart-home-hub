@@ -1,7 +1,7 @@
 import threading
 import time
 
-from simulation.simulators.dht import run_dht_simulator
+from simulators.dht import run_dht_simulator
 
 
 def dht_callback(humidity, temperature, code):

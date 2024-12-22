@@ -1,6 +1,6 @@
 import threading
 import time
-from simulation.simulators.keypad import run_keypad_simulator  # Adjust import path as needed
+from simulators.keypad import run_keypad_simulator  # Adjust import path as needed
 
 
 def keypad_callback(key):

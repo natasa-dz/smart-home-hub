@@ -1,25 +1,26 @@
 import threading
 from settings import load_settings
+from mqtt import setup_mqtt_client
 import time
 from components.dht import run_dht
-from simulation.components.button import run_button
-from simulation.components.buzz import run_buzzer
-from simulation.components.keypad import run_keypad
-from simulation.components.led import run_led
-from simulation.components.pir import run_pir
-from simulation.components.uds import run_uds
+from components.button import run_button
+from components.buzz import run_buzzer
+from components.keypad import run_keypad
+from components.led import run_led
+from components.pir import run_pir
+from components.uds import run_uds
 
 
 import threading
 from settings import load_settings
 import time
 from components.dht import run_dht
-from simulation.components.button import run_button
-from simulation.components.buzz import run_buzzer
-from simulation.components.keypad import run_keypad
-from simulation.components.led import run_led
-from simulation.components.pir import run_pir
-from simulation.components.uds import run_uds
+from components.button import run_button
+from components.buzz import run_buzzer
+from components.keypad import run_keypad
+from components.led import run_led
+from components.pir import run_pir
+from components.uds import run_uds
 
 
 def simulate_all(settings, threads, stop_event):
@@ -43,7 +44,7 @@ def simulate_all(settings, threads, stop_event):
     except Exception as e:
         print(f"Error while simulating all components: {e}")
 
-def menu(settings, threads, stop_event):
+def menu(settings, threads, stop_event, mqtt_client):
     """
     Display a menu to control specific devices.
     """
@@ -91,7 +92,8 @@ def menu(settings, threads, stop_event):
         elif option == "7":
             run_pir(settings.get('DPIR1', {}), threads, stop_event, True)
         elif option == "8":
-            run_button(settings.get('DS1', {}), threads, stop_event)
+            run_button(settings.get('DS1', {}), threads, stop_event, mqtt_client)
+            # run_button(settings.get('DS1', {}), threads, stop_event, mqtt_client, "topic")        #primer poziva kad kreiramo topics
         elif option == "9":
             run_dht(settings.get('RDHT1', {}), threads, stop_event)
         elif option == "10":
@@ -105,11 +107,12 @@ def menu(settings, threads, stop_event):
 if __name__ == "__main__":
     print('Starting app\n')
     settings = load_settings()
+    mqtt_client = setup_mqtt_client(settings["MQTT"])
     threads = []
     stop_event = threading.Event()
 
     try:
-        menu(settings, threads, stop_event)
+        menu(settings, threads, stop_event, mqtt_client)
     except KeyboardInterrupt:
         print("\nStopping app...")
     finally:
