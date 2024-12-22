@@ -78,9 +78,9 @@ def menu(settings, threads, stop_event, mqtt_client):
             break
 
         elif option == "1":
-            run_keypad(settings.get('DMS1', {}), threads, stop_event)
+            run_keypad(settings.get('DMS1', {}), threads, stop_event, mqtt_client)
         elif option == "2":
-            run_led(settings.get('DL', {}), threads, stop_event)
+            run_led(settings.get('DL', {}), threads, stop_event, mqtt_client)
         elif option == "3":
             run_buzzer(settings.get('DB', {}), threads, stop_event, mqtt_client)
         elif option == "4":
