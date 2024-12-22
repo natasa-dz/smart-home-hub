@@ -23,26 +23,26 @@ from components.pir import run_pir
 from components.uds import run_uds
 
 
-def simulate_all(settings, threads, stop_event):
-    """
-    Simulate all components at once.
-    """
-    print("\nSimulating all components...")
-    try:
-        # Start all simulations
-        run_keypad(settings.get('DMS1', {}), threads, stop_event)
-        run_led(settings.get('DL', {}), threads, stop_event)
-        run_buzzer(settings.get('DB', {}), threads, stop_event)
-        run_uds(settings.get('DUS1', {}), threads, stop_event)
-        run_pir(settings.get('RPIR1', {}), threads, stop_event)
-        run_pir(settings.get('RPIR2', {}), threads, stop_event)
-        run_pir(settings.get('DPIR1', {}), threads, stop_event, True)
-        run_button(settings.get('DS1', {}), threads, stop_event)
-        run_dht(settings.get('RDHT1', {}), threads, stop_event)
-        run_dht(settings.get('RDHT2', {}), threads, stop_event)
-        print("All components are being simulated!")
-    except Exception as e:
-        print(f"Error while simulating all components: {e}")
+# def simulate_all(settings, threads, stop_event):
+#     """
+#     Simulate all components at once.
+#     """
+#     print("\nSimulating all components...")
+#     try:
+#         # Start all simulations
+#         run_keypad(settings.get('DMS1', {}), threads, stop_event)
+#         run_led(settings.get('DL', {}), threads, stop_event)
+#         run_buzzer(settings.get('DB', {}), threads, stop_event)
+#         run_uds(settings.get('DUS1', {}), threads, stop_event)
+#         run_pir(settings.get('RPIR1', {}), threads, stop_event)
+#         run_pir(settings.get('RPIR2', {}), threads, stop_event)
+#         run_pir(settings.get('DPIR1', {}), threads, stop_event, True)
+#         run_button(settings.get('DS1', {}), threads, stop_event)
+#         run_dht(settings.get('RDHT1', {}), threads, stop_event)
+#         run_dht(settings.get('RDHT2', {}), threads, stop_event)
+#         print("All components are being simulated!")
+#     except Exception as e:
+#         print(f"Error while simulating all components: {e}")
 
 def menu(settings, threads, stop_event, mqtt_client):
     """
@@ -84,13 +84,13 @@ def menu(settings, threads, stop_event, mqtt_client):
         elif option == "3":
             run_buzzer(settings.get('DB', {}), threads, stop_event, mqtt_client)
         elif option == "4":
-            run_uds(settings.get('DUS1', {}), threads, stop_event)
+            run_uds(settings.get('DUS1', {}), threads, stop_event, mqtt_client)
         elif option == "5":
-            run_pir(settings.get('RPIR1', {}), threads, stop_event)
+            run_pir(settings.get('RPIR1', {}), threads, stop_event, mqtt_client)
         elif option == "6":
-            run_pir(settings.get('RPIR2', {}), threads, stop_event)
+            run_pir(settings.get('RPIR2', {}), threads, stop_event, mqtt_client)
         elif option == "7":
-            run_pir(settings.get('DPIR1', {}), threads, stop_event, True)
+            run_pir(settings.get('DPIR1', {}), threads, stop_event, True, mqtt_client)
         elif option == "8":
             run_button(settings.get('DS1', {}), threads, stop_event, mqtt_client)
             # run_button(settings.get('DS1', {}), threads, stop_event, mqtt_client, "topic")        #primer poziva kad kreiramo topics
@@ -98,8 +98,8 @@ def menu(settings, threads, stop_event, mqtt_client):
             run_dht(settings.get('RDHT1', {}), threads, stop_event, mqtt_client)
         elif option == "10":
             run_dht(settings.get('RDHT2', {}), threads, stop_event, mqtt_client)
-        elif option == "11":  # New option to simulate all components
-            simulate_all(settings, threads, stop_event)
+        # elif option == "11":  # New option to simulate all components
+        #     simulate_all(settings, threads, stop_event)
         else:
             print("Invalid option. Please try again.")
 
