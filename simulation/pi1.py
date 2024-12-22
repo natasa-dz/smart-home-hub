@@ -82,7 +82,7 @@ def menu(settings, threads, stop_event, mqtt_client):
         elif option == "2":
             run_led(settings.get('DL', {}), threads, stop_event)
         elif option == "3":
-            run_buzzer(settings.get('DB', {}), threads, stop_event)
+            run_buzzer(settings.get('DB', {}), threads, stop_event, mqtt_client)
         elif option == "4":
             run_uds(settings.get('DUS1', {}), threads, stop_event)
         elif option == "5":
@@ -95,9 +95,9 @@ def menu(settings, threads, stop_event, mqtt_client):
             run_button(settings.get('DS1', {}), threads, stop_event, mqtt_client)
             # run_button(settings.get('DS1', {}), threads, stop_event, mqtt_client, "topic")        #primer poziva kad kreiramo topics
         elif option == "9":
-            run_dht(settings.get('RDHT1', {}), threads, stop_event)
+            run_dht(settings.get('RDHT1', {}), threads, stop_event, mqtt_client)
         elif option == "10":
-            run_dht(settings.get('RDHT2', {}), threads, stop_event)
+            run_dht(settings.get('RDHT2', {}), threads, stop_event, mqtt_client)
         elif option == "11":  # New option to simulate all components
             simulate_all(settings, threads, stop_event)
         else:
