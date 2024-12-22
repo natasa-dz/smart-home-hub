@@ -59,7 +59,7 @@ def run_button(settings, threads, stop_event, mqtt_client, mqtt_topic):
         button_thread = threading.Thread(target=run_button_simulator, args=(2, button_callback, stop_event, mqtt_client, mqtt_topic))
         button_thread.start()
         threads.append(button_thread)
-        print("\nButton simulator started")
+        # print("\nButton simulator started")
     else:
         from simulation.sensors.button import DoorSensor, run_button_loop
         # print("KRECEMO SA BUTTON LOOPOM")
