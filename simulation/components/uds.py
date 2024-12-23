@@ -35,7 +35,9 @@ def uds_callback(distance, mqtt_topic, daemon):
 
     
 
-def run_uds(settings, threads, stop_event, mqtt_topic, daemon):
+def run_uds(settings, threads, stop_event, daemon):
+    mqtt_topic = settings['topic']
+    
     if settings['simulated']:
         # print("\nStarting UDS simulator")
         uds_thread = threading.Thread(target=run_uds_simulator, args=(2, uds_callback, stop_event, mqtt_topic, daemon))

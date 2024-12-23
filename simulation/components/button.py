@@ -38,7 +38,7 @@ def button_callback(button_state, door_state, mqtt_topic, daemon):
 
 
 
-def run_button(settings, threads, stop_event, mqtt_topic, daemon):
+def run_button(settings, threads, stop_event, daemon):
     """
     Run the button loop or simulator based on the settings.
 
@@ -47,6 +47,7 @@ def run_button(settings, threads, stop_event, mqtt_topic, daemon):
         threads (list): List to store active threads.
         stop_event (threading.Event): Event to signal thread termination.
     """
+    mqtt_topic = settings['topic']
     if settings['simulated']:
         # print("\nStarting button simulator")
         button_thread = threading.Thread(target=run_button_simulator, args=(2, button_callback, stop_event, mqtt_topic, daemon))

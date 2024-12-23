@@ -30,7 +30,9 @@ def dht_callback(humidity, temperature, code, mqtt_topic, daemon):
 
 
 
-def run_dht(settings, threads, stop_event, mqtt_topic, daemon):
+def run_dht(settings, threads, stop_event, daemon):
+        mqtt_topic = settings['topic']
+
         if settings['simulated']:
             # print("\nStarting dht1 simulator")
             dht1_thread = threading.Thread(target = run_dht_simulator, args=(2, dht_callback, stop_event, mqtt_topic, daemon))

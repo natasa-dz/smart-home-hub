@@ -25,7 +25,9 @@ def keypad_callback(key, mqtt_topic, daemon):
 
 
 
-def run_keypad(settings, threads, stop_event, mqtt_topic, daemon):
+def run_keypad(settings, threads, stop_event, daemon):
+    mqtt_topic = settings['topic']
+    
     if settings['simulated']:
         # print("\nStarting keypad simulator")
         keypad_thread = threading.Thread(target=run_keypad_simulator, args=(2, keypad_callback, stop_event, mqtt_topic, daemon))

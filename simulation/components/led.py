@@ -28,7 +28,9 @@ def led_callback(door_state, mqtt_topic, daemon):
 
 
 
-def run_led(settings, threads, stop_event, mqtt_topic, daemon):
+def run_led(settings, threads, stop_event, daemon):
+    mqtt_topic = settings['topic']
+    
     if settings['simulated']:
         # print("\nStarting LED simulator")
         led_thread = threading.Thread(target=run_led_simulator, args=(2, led_callback, stop_event, mqtt_topic, daemon))

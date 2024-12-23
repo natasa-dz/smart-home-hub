@@ -62,7 +62,9 @@ def dpir_callback(state, mqtt_topic, daemon):
 
 
 
-def run_pir(settings, threads, stop_event, mqtt_topic, daemon, is_door=False):
+def run_pir(settings, threads, stop_event, daemon, is_door=False):
+    mqtt_topic = settings['topic']
+    
     if settings['simulated']:
         # print("\nStarting PIR simulator")
         if is_door:

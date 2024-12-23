@@ -11,45 +11,55 @@
 
 
    "RDHT1": {
-        "simulated": true,
-        "pin": 17
+     "simulated": true,
+     "pin": 17,
+     "topic" : "test_topic"
     },
    "RDHT2": {
       "simulated": true,
-      "pin": 1
+      "pin": 1,
+      "topic" : "test_topic"
   },
    "RPIR1": {
       "simulated": true,
-      "pin": 18
+      "pin": 18,
+      "topic" : "test_topic"
   },
    "RPIR2": {
       "simulated": true,
-      "pin": 27
+      "pin": 27,
+      "topic" : "test_topic"
   },
   "DPIR1": {
       "simulated": true,
-      "pin": 22
+      "pin": 22,
+      "topic" : "test_topic"
   },
    "DMS1": {
      "simulated": true,
      "rows": [25, 8, 7, 1],
-     "columns": [12, 16, 20, 21]
+     "columns": [12, 16, 20, 21],
+     "topic" : "test_topic"
   },
    "DB": {
       "simulated": true,
-      "pin": 24
+      "pin": 24,
+      "topic" : "test_topic"
   },
      "DUS1": {
       "simulated": true,
       "trigger_pin": 5,
-      "echo_pin": 6
+      "echo_pin": 6,
+      "topic" : "test_topic"
   },
    "DL": {
       "simulated": true,
-      "pin": 12
+      "pin": 12,
+      "topic" : "test_topic"
   },
   "DS1": {
-        "simulated": true,
-        "pin": 25
+     "simulated": true,
+     "pin": 25,
+     "topic" : "test_topic"
   }
 }

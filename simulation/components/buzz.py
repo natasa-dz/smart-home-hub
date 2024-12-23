@@ -27,7 +27,9 @@ def buzz_callback(state, mqtt_topic, daemon):
 
 
 
-def run_buzzer(settings, threads, stop_event, mqtt_topic, daemon):
+def run_buzzer(settings, threads, stop_event, daemon):
+        mqtt_topic = settings['topic']
+
         if settings['simulated']:
             # print("\nStarting buzzer simulator")
             dht1_thread = threading.Thread(target = run_buzzer_simulator, args=(2, buzz_callback, stop_event, mqtt_topic, daemon))

@@ -81,25 +81,25 @@ def menu(settings, threads, stop_event, mqtt_client):
             break
 
         elif option == "1":
-            run_keypad(settings.get('DMS1', {}), threads, stop_event, "test_topic", daemon)
+            run_keypad(settings.get('DMS1', {}), threads, stop_event, daemon)
         elif option == "2":
-            run_led(settings.get('DL', {}), threads, stop_event, "test_topic", daemon)
+            run_led(settings.get('DL', {}), threads, stop_event, daemon)
         elif option == "3":
-            run_buzzer(settings.get('DB', {}), threads, stop_event, "test_topic", daemon)
+            run_buzzer(settings.get('DB', {}), threads, stop_event, daemon)
         elif option == "4":
-            run_uds(settings.get('DUS1', {}), threads, stop_event, "test_topic", daemon)
+            run_uds(settings.get('DUS1', {}), threads, stop_event, daemon)
         elif option == "5":
-            run_pir(settings.get('RPIR1', {}), threads, stop_event, "test_topic", daemon)
+            run_pir(settings.get('RPIR1', {}), threads, stop_event, daemon)
         elif option == "6":
-            run_pir(settings.get('RPIR2', {}), threads, stop_event, "test_topic", daemon)
+            run_pir(settings.get('RPIR2', {}), threads, stop_event, daemon)
         elif option == "7":
-            run_pir(settings.get('DPIR1', {}), threads, stop_event, "test_topic", daemon, True)
+            run_pir(settings.get('DPIR1', {}), threads, stop_event, daemon, True)
         elif option == "8":
-            run_button(settings.get('DS1', {}), threads, stop_event, "test_topic", daemon)
+            run_button(settings.get('DS1', {}), threads, stop_event, daemon)
         elif option == "9":
-            run_dht(settings.get('RDHT1', {}), threads, stop_event, "test_topic", daemon)
+            run_dht(settings.get('RDHT1', {}), threads, stop_event, daemon)
         elif option == "10":
-            run_dht(settings.get('RDHT2', {}), threads, stop_event, "test_topic", daemon)
+            run_dht(settings.get('RDHT2', {}), threads, stop_event, daemon)
         # elif option == "11":  # New option to simulate all components
         #     simulate_all(settings, threads, stop_event)
         else:
