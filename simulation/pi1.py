@@ -119,7 +119,7 @@ if __name__ == "__main__":
     stop_event = threading.Event()
 
     daemon = get_singleton_daemon(mqtt_client, settings['BATCH_INTERVAL'])
-
+    daemon.start()
     try:
         menu(settings, threads, stop_event, mqtt_client)
     except KeyboardInterrupt:

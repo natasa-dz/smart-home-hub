@@ -17,24 +17,25 @@ class SensorDaemon:
             with self.batch_lock:
                 if self.batch_data:
                     for topic, data in self.batch_data:
-                        result = self.mqtt_client.publish(topic, json.dumps(data))   #FIXME: izmeni ovo da radi kako 
-                                                                                        #FIXME:  treba kad odradis button
+                        result = self.mqtt_client.publish(topic, json.dumps(data))
                         if result.rc == mqtt.MQTT_ERR_SUCCESS:
                             print("Message successfully published!")
                         else:
                             print(f"Failed to publish message. Error code: {result.rc}")
 
                     # Isprazni batch nakon slanja
+                    print("="*20 + "BATCH DATA" + "="*20)
+                    print(self.batch_data)
+                    print("="*30 + "\n\n")
+                    
                     self.batch_data.clear()
-
+        
             time.sleep(self.batch_interval)  # Default batch interval
 
 
     def add_data(self, message, topic):
         with self.batch_lock:
             self.batch_data.append((topic, message))
-            print(self.batch_data)
-            print("\n\n")
 
 
     def start(self):
@@ -43,10 +44,10 @@ class SensorDaemon:
         batch_thread = threading.Thread(target=self.send_batch, daemon=True)
         batch_thread.start()
 
-        # Drži glavnu nit aktivnom
-        try:        #FIXME: proveri ovo takodje ovaj try i while petlje
-            while True:
-                time.sleep(1)
-        except KeyboardInterrupt:
-            print("Exiting...")
+        # # Drži glavnu nit aktivnom
+        # try:        #FIXME: proveri ovo takodje ovaj try i while petlje
+        #     while True:
+        #         time.sleep(1)
+        # except KeyboardInterrupt:
+        #     print("Exiting...")
 
