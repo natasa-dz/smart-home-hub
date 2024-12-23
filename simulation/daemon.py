@@ -27,7 +27,7 @@ class SensorDaemon:
                     print("="*20 + "BATCH DATA" + "="*20)
                     print(self.batch_data)
                     print("="*30 + "\n\n")
-                    
+
                     self.batch_data.clear()
         
             time.sleep(self.batch_interval)  # Default batch interval
@@ -43,11 +43,4 @@ class SensorDaemon:
         # Pokretanje niti za slanje batch podataka
         batch_thread = threading.Thread(target=self.send_batch, daemon=True)
         batch_thread.start()
-
-        # # Drži glavnu nit aktivnom
-        # try:        #FIXME: proveri ovo takodje ovaj try i while petlje
-        #     while True:
-        #         time.sleep(1)
-        # except KeyboardInterrupt:
-        #     print("Exiting...")
 

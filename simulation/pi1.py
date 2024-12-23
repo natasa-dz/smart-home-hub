@@ -24,6 +24,8 @@ from components.pir import run_pir
 from components.uds import run_uds
 
 
+daemon = None
+
 # def simulate_all(settings, threads, stop_event):
 #     """
 #     Simulate all components at once.
@@ -45,7 +47,13 @@ from components.uds import run_uds
 #     except Exception as e:
 #         print(f"Error while simulating all components: {e}")
 
-daemon = None
+
+def get_singleton_daemon(mqtt_client ,batch_interval):
+    global daemon
+    if daemon is None:
+        daemon = SensorDaemon(mqtt_client, batch_interval)
+    return daemon
+
 
 def menu(settings, threads, stop_event, mqtt_client):
     """
@@ -105,11 +113,6 @@ def menu(settings, threads, stop_event, mqtt_client):
         else:
             print("Invalid option. Please try again.")
 
-def get_singleton_daemon(mqtt_client ,batch_interval):
-    global daemon
-    if daemon is None:
-        daemon = SensorDaemon(mqtt_client, batch_interval)
-    return daemon
 
 if __name__ == "__main__":
     print('Starting app\n')
