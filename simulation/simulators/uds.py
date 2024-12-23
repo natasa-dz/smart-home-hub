@@ -13,6 +13,6 @@ def run_uds_simulator(delay, callback, stop_event, mqtt_topic, daemon):
     while not stop_event.is_set():
         # Simulating random distance between 10 cm and 200 cm
         distance = random.uniform(10, 200)
-        callback(distance, mqtt_topic, daemon)
+        callback(distance, mqtt_topic, daemon, True)
 
         time.sleep(delay)

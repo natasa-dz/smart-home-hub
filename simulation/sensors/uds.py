@@ -68,5 +68,5 @@ class UltrasonicSensor:
 def run_uds_loop(uds, delay, callback, stop_event, mqtt_topic, daemon):
     while not stop_event.is_set():
         distance = uds.get_distance()
-        callback(distance, mqtt_topic, daemon)
+        callback(distance, mqtt_topic, daemon, False)
         time.sleep(delay)  # Delay between measurements

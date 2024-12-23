@@ -5,14 +5,15 @@ import paho.mqtt.client as mqtt
 import json
 
 
-def keypad_callback(key, mqtt_topic, daemon):
+def keypad_callback(key, mqtt_topic, daemon, simulated):
     """Callback to process the key press."""
     t = time.localtime()
     timestamp = time.strftime('%Y-%m-%d %H:%M:%S', t)
 
     message = {
         "timestamp": timestamp,
-        "key": key
+        "key": key,
+        "simulated": simulated
     }
     daemon.add_data(message, mqtt_topic)
 

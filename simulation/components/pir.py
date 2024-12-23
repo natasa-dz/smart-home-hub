@@ -5,7 +5,7 @@ import json
 from simulators.pir import run_pir_simulator
 
 
-def pir_callback(state, mqtt_topic, daemon):
+def pir_callback(state, mqtt_topic, daemon, simulated):
     """
     Handle the motion state detected by the PIR sensor.
     Args:
@@ -17,13 +17,14 @@ def pir_callback(state, mqtt_topic, daemon):
     # Prepare the message payload
     message = {
         "timestamp": timestamp,
-        "pir_state": state
+        "pir_state": state,
+        "simulated": simulated
     }
 
     daemon.add_data(message, mqtt_topic)
 
 
-def dpir_callback(state, mqtt_topic, daemon):
+def dpir_callback(state, mqtt_topic, daemon, simulated):
     t = time.localtime()
     timestamp = time.strftime('%Y-%m-%d %H:%M:%S', t)
 
@@ -33,7 +34,8 @@ def dpir_callback(state, mqtt_topic, daemon):
     message = {
         "timestamp": timestamp,
         "pir_state": state,
-        "door_state": door_state
+        "door_state": door_state,
+        "simulated": simulated
     }
     daemon.add_data(message, mqtt_topic)
 

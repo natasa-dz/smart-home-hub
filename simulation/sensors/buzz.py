@@ -63,7 +63,7 @@ def run_buzzer_loop(buzzer, delay, callback, stop_event, mqtt_topic, daemon):
             state = "ON" if buzzer.state == GPIO.HIGH else "OFF"
 
             # Invoke the callback with the current state
-            callback(state, mqtt_topic, daemon)
+            callback(state, mqtt_topic, daemon, False)
 
             # Wait before toggling again
             time.sleep(delay)

@@ -50,7 +50,7 @@ def run_led_loop(led, delay, callback, stop_event, mqtt_topic, daemon):
 
         led.toggle()
         state = "ON" if led.state == GPIO.HIGH else "OFF"
-        callback(state, mqtt_topic, daemon)
+        callback(state, mqtt_topic, daemon, False)
         time.sleep(delay)
 
     led.cleanup()

@@ -18,7 +18,7 @@ def run_buzzer_simulator(delay, callback, stop_event, mqtt_topic, daemon):
         state = random.choice(states)
 
         # Invoke the callback to handle the simulated state
-        callback(state, mqtt_topic, daemon)
+        callback(state, mqtt_topic, daemon, True)
 
         # Wait for the next cycle
         time.sleep(delay)

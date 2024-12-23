@@ -4,7 +4,7 @@ import time
 import json
 import paho.mqtt.client as mqtt
 
-def uds_callback(distance, mqtt_topic, daemon):
+def uds_callback(distance, mqtt_topic, daemon, simulated):
     t = time.localtime()
     timestamp = time.strftime('%Y-%m-%d %H:%M:%S', t)
     distance = ""
@@ -17,7 +17,8 @@ def uds_callback(distance, mqtt_topic, daemon):
     # Prepare the message payload
     message = {
         "timestamp": timestamp,
-        "distance": distance
+        "distance": distance,
+        "simulated": simulated
     }
 
     daemon.add_data(message, mqtt_topic)

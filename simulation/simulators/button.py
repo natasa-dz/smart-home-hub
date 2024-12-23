@@ -19,7 +19,7 @@ def run_button_simulator(delay, callback, stop_event, mqtt_topic, daemon):
         button_state = random.choice(list(states.keys()))
         door_state = states[button_state]
         # Invoke the callback to handle the simulated state
-        callback(button_state,door_state, mqtt_topic, daemon)
+        callback(button_state,door_state, mqtt_topic, daemon, True)
 
         # Wait for the next cycle
         time.sleep(delay)

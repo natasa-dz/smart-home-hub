@@ -98,7 +98,7 @@ def run_dht_loop(dht, delay, callback, stop_event, mqtt_topic, daemon):
         check = dht.readDHT11()
         code = parseCheckCode(check)
         humidity, temperature = dht.humidity, dht.temperature
-        callback(humidity, temperature, code, mqtt_topic, daemon)
+        callback(humidity, temperature, code, mqtt_topic, daemon, False)
         if stop_event.is_set():
             break
         time.sleep(delay)  # Delay between readings

@@ -5,7 +5,7 @@ import json
 from simulators.dht import run_dht_simulator
 
 
-def dht_callback(humidity, temperature, code, mqtt_topic, daemon):
+def dht_callback(humidity, temperature, code, mqtt_topic, daemon, simulated):
     t = time.localtime()
     timestamp = time.strftime('%Y-%m-%d %H:%M:%S', t)
     
@@ -14,7 +14,8 @@ def dht_callback(humidity, temperature, code, mqtt_topic, daemon):
         "timestamp": timestamp,
         "code": code,
         "temperature": temperature,
-        "humidity": humidity
+        "humidity": humidity,
+        "simulated": simulated
     }
 
     daemon.add_data(message, mqtt_topic)

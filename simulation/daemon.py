@@ -26,7 +26,7 @@ class SensorDaemon:
                     # Isprazni batch nakon slanja
                     print("="*20 + "BATCH DATA" + "="*20)
                     print(self.batch_data)
-                    print("="*30 + "\n\n")
+                    print("="*50 + "\n\n")
 
                     self.batch_data.clear()
         

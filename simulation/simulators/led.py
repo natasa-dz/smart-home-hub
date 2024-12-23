@@ -19,7 +19,7 @@ def run_led_simulator(delay, callback, stop_event, mqtt_topic, daemon):
         door_state = random.choice(states)
 
         # Invoke the callback to process the current state
-        callback(door_state, mqtt_topic, daemon)
+        callback(door_state, mqtt_topic, daemon, True)
 
         # Wait for the specified delay before the next state
         time.sleep(delay)

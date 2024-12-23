@@ -5,7 +5,7 @@ import json
 from simulators.led import run_led_simulator
 
 
-def led_callback(door_state, mqtt_topic, daemon):
+def led_callback(door_state, mqtt_topic, daemon, simulated):
     t = time.localtime()
     timestamp = time.strftime('%Y-%m-%d %H:%M:%S', t)
 
@@ -14,7 +14,8 @@ def led_callback(door_state, mqtt_topic, daemon):
     message = {
         "timestamp": timestamp,
         "led_state": led_state,
-        "door_state": door_state
+        "door_state": door_state,
+        "simulated": simulated
     }
 
     daemon.add_data(message, mqtt_topic)

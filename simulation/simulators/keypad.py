@@ -17,7 +17,7 @@ def run_keypad_simulator(delay, callback, stop_event, mqtt_topic, daemon):
         key = random.choice(keys)
 
         # Invoke the callback with the selected key
-        callback(key, mqtt_topic, daemon)
+        callback(key, mqtt_topic, daemon, True)
 
         # Wait for the specified delay before the next key press
         time.sleep(delay)

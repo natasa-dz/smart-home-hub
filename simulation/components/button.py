@@ -5,7 +5,7 @@ from simulators.button import run_button_simulator
 import paho.mqtt.client as mqtt
 
 
-def button_callback(button_state, door_state, mqtt_topic, daemon):
+def button_callback(button_state, door_state, mqtt_topic, daemon, simulated):
     """
     Callback to process the button (door sensor) state and send it via MQTT.
 
@@ -21,7 +21,8 @@ def button_callback(button_state, door_state, mqtt_topic, daemon):
     message = {
         "timestamp": timestamp,
         "button_state": button_state,
-        "door_state": door_state
+        "door_state": door_state,
+        "simulated": simulated
         # TODO : missing device info [on all components not just button.py]      
     }
     

@@ -5,7 +5,7 @@ import json
 from simulators.buzz import run_buzzer_simulator
 
 
-def buzz_callback(state, mqtt_topic, daemon):
+def buzz_callback(state, mqtt_topic, daemon, simulated):
     """Callback to process the buzzer state."""
     t = time.localtime()
     timestamp = time.strftime('%Y-%m-%d %H:%M:%S', t)
@@ -13,7 +13,8 @@ def buzz_callback(state, mqtt_topic, daemon):
     # Prepare the message payload
     message = {
         "timestamp": timestamp,
-        "buzz_state": state
+        "buzz_state": state,
+        "simulated": simulated
     }
 
     daemon.add_data(message, mqtt_topic)
