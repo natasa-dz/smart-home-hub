@@ -12,7 +12,7 @@ from simulators.led import run_led_simulator
 #     print(f"Door state: {door_state}")
 #     print(f"LED state: {led_state}\n")
 
-def led_callback(door_state, mqtt_client, mqtt_topic):
+def led_callback(door_state, mqtt_topic, daemon):
     t = time.localtime()
     timestamp = time.strftime('%Y-%m-%d %H:%M:%S', t)
 
@@ -24,21 +24,14 @@ def led_callback(door_state, mqtt_client, mqtt_topic):
         "door_state": door_state
     }
 
-     # Publish the message to the MQTT topic
-    result = mqtt_client.publish(mqtt_topic, json.dumps(message))
-    if result.rc == mqtt.MQTT_ERR_SUCCESS:
-        print("Message successfully published!")
-    else:
-        print(f"Failed to publish message. Error code: {result.rc}")
-    # Optional: Print for debugging
-    print(f"Published to MQTT: {message}")
-    
+    daemon.add_data(message, mqtt_topic)
 
 
-def run_led(settings, threads, stop_event, mqtt_client, mqtt_topic):
+
+def run_led(settings, threads, stop_event, mqtt_topic, daemon):
     if settings['simulated']:
         # print("\nStarting LED simulator")
-        led_thread = threading.Thread(target=run_led_simulator, args=(2, led_callback, stop_event, mqtt_client, mqtt_topic))
+        led_thread = threading.Thread(target=run_led_simulator, args=(2, led_callback, stop_event, mqtt_topic, daemon))
         led_thread.start()
         threads.append(led_thread)
         # print("\nLED simulator started")
@@ -47,7 +40,7 @@ def run_led(settings, threads, stop_event, mqtt_client, mqtt_topic):
         from simulation.sensors.led import run_led_loop, LED
         # print("Starting LED loop")
         led = LED(settings['pin'])
-        led_thread = threading.Thread(target=run_led_loop, args=(led, 2, led_callback, stop_event, mqtt_client, mqtt_topic))
+        led_thread = threading.Thread(target=run_led_loop, args=(led, 2, led_callback, stop_event, mqtt_topic, daemon))
         led_thread.start()
         threads.append(led_thread)
         # print("LED loop started")

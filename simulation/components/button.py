@@ -14,14 +14,13 @@ import paho.mqtt.client as mqtt
 #     print(f"BUTTON state: {button_state}")
 #     #print(f"DOOR state: {door_state}\n")
 
-def button_callback(button_state, door_state, mqtt_client, mqtt_topic):
+def button_callback(button_state, door_state, mqtt_topic, daemon):
     """
     Callback to process the button (door sensor) state and send it via MQTT.
 
     Args:
         button_state (str): Current button state ("PRESSED"/"RELEASED").
         door_state (str): Current door state ("OPEN"/"CLOSED").
-        mqtt_client (mqtt.Client): MQTT client to send messages.
         mqtt_topic (str): MQTT topic to publish messages.
     """
     t = time.localtime()
@@ -32,20 +31,14 @@ def button_callback(button_state, door_state, mqtt_client, mqtt_topic):
         "timestamp": timestamp,
         "button_state": button_state,
         "door_state": door_state
+        # TODO : missing device info [on all components not just button.py]      
     }
     
-    # Publish the message to the MQTT topic
-    result = mqtt_client.publish(mqtt_topic, json.dumps(message))
-    if result.rc == mqtt.MQTT_ERR_SUCCESS:
-        print("Message successfully published!")
-    else:
-        print(f"Failed to publish message. Error code: {result.rc}")
-    # Optional: Print for debugging
-    print(f"Published to MQTT: {message}")
+    daemon.add_data(message, mqtt_topic)
 
 
 
-def run_button(settings, threads, stop_event, mqtt_client, mqtt_topic):
+def run_button(settings, threads, stop_event, mqtt_topic, daemon):
     """
     Run the button loop or simulator based on the settings.
 
@@ -56,7 +49,7 @@ def run_button(settings, threads, stop_event, mqtt_client, mqtt_topic):
     """
     if settings['simulated']:
         # print("\nStarting button simulator")
-        button_thread = threading.Thread(target=run_button_simulator, args=(2, button_callback, stop_event, mqtt_client, mqtt_topic))
+        button_thread = threading.Thread(target=run_button_simulator, args=(2, button_callback, stop_event, mqtt_topic, daemon))
         button_thread.start()
         threads.append(button_thread)
         # print("\nButton simulator started")
@@ -64,7 +57,7 @@ def run_button(settings, threads, stop_event, mqtt_client, mqtt_topic):
         from simulation.sensors.button import DoorSensor, run_button_loop
         # print("KRECEMO SA BUTTON LOOPOM")
         sensor = DoorSensor(settings['pin'])
-        button_thread = threading.Thread(target=run_button_loop, args=(sensor, 0.2, button_callback, stop_event, mqtt_client, mqtt_topic))
+        button_thread = threading.Thread(target=run_button_loop, args=(sensor, 0.2, button_callback, stop_event, mqtt_topic, daemon))
         button_thread.start()
         threads.append(button_thread)
         # print("Button loop started")

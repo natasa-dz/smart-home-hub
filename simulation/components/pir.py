@@ -28,7 +28,7 @@ from simulators.pir import run_pir_simulator
 #     print(f"PIR Sensor State: {state}")
 #     print(f"DOOR STATE: {door_state}\n")
 
-def pir_callback(state, mqtt_client, mqtt_topic):
+def pir_callback(state, mqtt_topic, daemon):
     """
     Handle the motion state detected by the PIR sensor.
     Args:
@@ -42,15 +42,11 @@ def pir_callback(state, mqtt_client, mqtt_topic):
         "timestamp": timestamp,
         "pir_state": state
     }
-    result = mqtt_client.publish(mqtt_topic, json.dumps(message))
-    if result.rc == mqtt.MQTT_ERR_SUCCESS:
-        print("Message successfully published!")
-    else:
-        print(f"Failed to publish message. Error code: {result.rc}")
-    # Optional: Print for debugging
-    print(f"Published to MQTT: {message}")
 
-def dpir_callback(state, mqtt_client, mqtt_topic):
+    daemon.add_data(message, mqtt_topic)
+
+
+def dpir_callback(state, mqtt_topic, daemon):
     t = time.localtime()
     timestamp = time.strftime('%Y-%m-%d %H:%M:%S', t)
 
@@ -62,22 +58,17 @@ def dpir_callback(state, mqtt_client, mqtt_topic):
         "pir_state": state,
         "door_state": door_state
     }
-    result = mqtt_client.publish(mqtt_topic, json.dumps(message))
-    if result.rc == mqtt.MQTT_ERR_SUCCESS:
-        print("Message successfully published!")
-    else:
-        print(f"Failed to publish message. Error code: {result.rc}")
-    # Optional: Print for debugging
-    print(f"Published to MQTT: {message}")
+    daemon.add_data(message, mqtt_topic)
 
 
-def run_pir(settings, threads, stop_event,  mqtt_client, mqtt_topic, is_door=False):
+
+def run_pir(settings, threads, stop_event, mqtt_topic, daemon, is_door=False):
     if settings['simulated']:
         # print("\nStarting PIR simulator")
         if is_door:
-            pir_thread = threading.Thread(target=run_pir_simulator, args=(2, dpir_callback, stop_event, mqtt_client, mqtt_topic))
+            pir_thread = threading.Thread(target=run_pir_simulator, args=(2, dpir_callback, stop_event, mqtt_topic, daemon))
         else:
-            pir_thread = threading.Thread(target=run_pir_simulator, args=(2, pir_callback, stop_event, mqtt_client, mqtt_topic))
+            pir_thread = threading.Thread(target=run_pir_simulator, args=(2, pir_callback, stop_event, mqtt_topic, daemon))
         pir_thread.start()
         threads.append(pir_thread)
         # print("\nPIR simulator started")
@@ -87,9 +78,9 @@ def run_pir(settings, threads, stop_event,  mqtt_client, mqtt_topic, is_door=Fal
         # print("Starting PIR loop")
         pir = PIR(settings['pin'])
         if is_door:
-            pir_thread = threading.Thread(target=run_pir_loop, args=(pir, 2, dpir_callback, stop_event, mqtt_client, mqtt_topic))
+            pir_thread = threading.Thread(target=run_pir_loop, args=(pir, 2, dpir_callback, stop_event, mqtt_topic, daemon))
         else:
-            pir_thread = threading.Thread(target=run_pir_loop, args=(pir, 2, pir_callback, stop_event, mqtt_client, mqtt_topic))
+            pir_thread = threading.Thread(target=run_pir_loop, args=(pir, 2, pir_callback, stop_event, mqtt_topic, daemon))
         pir_thread.start()
         threads.append(pir_thread)
         # print("PIR loop started")

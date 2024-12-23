@@ -44,7 +44,7 @@ class Buzzer:
         self.turn_off()
         GPIO.cleanup(self.pin)
 
-def run_buzzer_loop(buzzer, delay, callback, stop_event, mqtt_client, mqtt_topic):
+def run_buzzer_loop(buzzer, delay, callback, stop_event, mqtt_topic, daemon):
     """
     Continuously control the buzzer, toggling it and invoking a callback.
 
@@ -63,7 +63,7 @@ def run_buzzer_loop(buzzer, delay, callback, stop_event, mqtt_client, mqtt_topic
             state = "ON" if buzzer.state == GPIO.HIGH else "OFF"
 
             # Invoke the callback with the current state
-            callback(state, mqtt_client, mqtt_topic)
+            callback(state, mqtt_topic, daemon)
 
             # Wait before toggling again
             time.sleep(delay)

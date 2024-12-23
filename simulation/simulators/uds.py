@@ -1,7 +1,7 @@
 import random
 import time
 
-def run_uds_simulator(delay, callback, stop_event, mqtt_client, mqtt_topic):
+def run_uds_simulator(delay, callback, stop_event, mqtt_topic, daemon):
     """
     Simulates the ultrasonic distance sensor by generating random distance values.
 
@@ -13,6 +13,6 @@ def run_uds_simulator(delay, callback, stop_event, mqtt_client, mqtt_topic):
     while not stop_event.is_set():
         # Simulating random distance between 10 cm and 200 cm
         distance = random.uniform(10, 200)
-        callback(distance, mqtt_client, mqtt_topic)
+        callback(distance, mqtt_topic, daemon)
 
         time.sleep(delay)

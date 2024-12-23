@@ -1,4 +1,6 @@
 {
+
+    "BATCH_INTERVAL": 5,
     "MQTT": {
         "host": "localhost",
         "port": 1883,

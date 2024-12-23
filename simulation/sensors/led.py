@@ -44,13 +44,13 @@ class LED(object):
         self.turn_off()
         GPIO.cleanup(self.pin)
 
-def run_led_loop(led, delay, callback, stop_event, mqtt_client, mqtt_topic):
+def run_led_loop(led, delay, callback, stop_event, mqtt_topic, daemon):
 
     while not stop_event.is_set():
 
         led.toggle()
         state = "ON" if led.state == GPIO.HIGH else "OFF"
-        callback(state, mqtt_client, mqtt_topic)
+        callback(state, mqtt_topic, daemon)
         time.sleep(delay)
 
     led.cleanup()
