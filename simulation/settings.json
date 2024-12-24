@@ -13,53 +13,167 @@
    "RDHT1": {
      "simulated": true,
      "pin": 17,
-     "topic" : "test_topic"
+     "topic" : "test_topic",
+        "name": "RDHT1",
+        "pi":1
     },
    "RDHT2": {
       "simulated": true,
       "pin": 1,
-      "topic" : "test_topic"
+      "topic" : "test_topic",
+      "name": "RDHT2",
+      "pi":1
+
   },
    "RPIR1": {
       "simulated": true,
       "pin": 18,
-      "topic" : "test_topic"
+      "topic" : "test_topic",
+      "name": "RPIR1",
+      "pi":1
   },
    "RPIR2": {
       "simulated": true,
       "pin": 27,
-      "topic" : "test_topic"
+      "topic" : "test_topic",
+      "name": "RPIR2",
+      "pi":1
   },
   "DPIR1": {
       "simulated": true,
       "pin": 22,
-      "topic" : "test_topic"
+      "topic" : "test_topic",
+      "name": "DPIR1",
+      "pi":1
   },
    "DMS1": {
      "simulated": true,
      "rows": [25, 8, 7, 1],
      "columns": [12, 16, 20, 21],
-     "topic" : "test_topic"
+     "topic" : "test_topic",
+     "name": "DMS1",
+     "pi":1
   },
    "DB": {
       "simulated": true,
       "pin": 24,
-      "topic" : "test_topic"
+      "topic" : "test_topic",
+      "name": "DB",
+      "pi":1
   },
      "DUS1": {
       "simulated": true,
       "trigger_pin": 5,
       "echo_pin": 6,
-      "topic" : "test_topic"
+      "topic" : "test_topic",
+      "name": "DUS1",
+      "pi":1
   },
    "DL": {
       "simulated": true,
       "pin": 12,
-      "topic" : "test_topic"
+      "topic" : "test_topic",
+      "name": "DL",
+      "pi":1
   },
   "DS1": {
      "simulated": true,
      "pin": 25,
-     "topic" : "test_topic"
-  }
+     "topic" : "test_topic",
+     "name": "DS1",
+     "pi":1
+  },
+
+
+  // ------------------ PIR 2 i PIR 3
+
+    "DS2": {
+        "simulated": true,
+        "port_button": 18,
+        "name": "DS2",
+        "pi": 2
+    },
+
+    "DUS2": {
+        "simulated": true,
+        "pi": 2,
+        "name": "DUS2",
+        "trig": 23,
+        "echo": 24
+    },
+
+    "DPIR2": {
+        "simulated": true,
+        "pin": 23,
+        "name": "DPIR2",
+        "pi": 2
+    },
+
+    "GDHT": {
+        "simulated": true,
+        "pin": 17,
+        "name": "GDHT",
+        "pi": 2
+    },
+
+    "GLCD": {
+        "simulated": true,
+        "pin": 23,
+        "name": "GLCD",
+        "pi": 2
+    },
+    "GSG": {
+        "simulated": true,
+        "pin": 23,
+        "name": "GSG",
+        "pi": 2
+    },
+    "RPIR3": {
+        "simulated": true,
+        "pin": 18,
+        "name": "RPIR3",
+        "pi": 2
+    },
+    "RDHT3": {
+        "simulated": true,
+        "pin": 17,
+        "pi": 2,
+        "name": "RDHT3"
+    },
+
+    "B4SD": {
+        "simulated": true,
+        "name": "B4SD",
+        "pi": 3
+    },
+    "RPIR4": {
+        "simulated": true,
+        "pin": 18,
+        "name": "RPIR4",
+        "pi": 3
+    },
+    "RDHT4": {
+        "simulated": true,
+        "pin": 17,
+        "pi": 3,
+        "name": "RDHT4"
+    },
+    "BB": {
+        "simulated": true,
+        "name": "BB",
+        "pi": 3,
+        "pin": 18,
+    },
+    "BIR": {
+        "simulated": true,
+        "name": "BIR",
+        "pi": 3,
+        "pin": 18
+    },
+    "BRGB": {
+        "simulated": true,
+        "name": "BRGB",
+        "pi": 3,
+        "pin": 18
+    }
 }
