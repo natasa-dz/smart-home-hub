@@ -1,5 +1,6 @@
 import RPi.GPIO as GPIO
 import time
+import random
 
 class SevenSegmentDisplay:
     """
@@ -58,8 +59,11 @@ class SevenSegmentDisplay:
         """Clean up GPIO settings."""
         GPIO.cleanup()
 
+def random_number_generator():
+    while True:
+        yield random.randint(0, 9999)  # Generiše broj između 0 i 9999
 
-def run_segment_loop(display, number_generator, delay, stop_event):
+def run_segment_loop(display, delay, callback, stop_event, mqtt_topic, daemon):
     """
     Continuously update the 7-segment display based on a number generator.
 
@@ -70,6 +74,7 @@ def run_segment_loop(display, number_generator, delay, stop_event):
         stop_event (threading.Event): Event to stop the loop.
     """
     try:
+        number_generator = random_number_generator()
         for number in number_generator:
             if stop_event.is_set():
                 break
@@ -77,6 +82,10 @@ def run_segment_loop(display, number_generator, delay, stop_event):
             for digit_index, char in enumerate(number_str):
                 display.activate_digit(digit_index)
                 display.display_number(int(char))
-                time.sleep(delay)
+
+            callback(number_str, mqtt_topic, daemon, False)
+            time.sleep(delay)
+
+            #NOTE: this logic probably is not good
     finally:
         display.cleanup()
