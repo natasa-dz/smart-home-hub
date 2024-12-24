@@ -18,6 +18,5 @@ def run_ir_sensor_simulation(delay, callback, stop_event, mqtt_topic, daemon):
 
         # Trigger the callback with the simulated state
         callback(state, mqtt_topic, daemon, True)
-        #TODO: handle callback right
         # Wait for the specified delay before the next state change
         time.sleep(delay)
