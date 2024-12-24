@@ -14,7 +14,7 @@ numbers = {
     9: [True, True, True, True, False, True, True],
 }
 
-def run_segment_simulation(delay, callback, stop_event, mqtt_topic, daemon):
+def run_segment_simulation(delay, callback, stop_event, mqtt_topic, daemon, device_name, pi):
     """
     Simulate a 7-segment display loop with random numbers.
 
@@ -27,6 +27,6 @@ def run_segment_simulation(delay, callback, stop_event, mqtt_topic, daemon):
         random_number = random.randint(0, 9999)
         number_str = str(random_number).zfill(4)  # Ensure the number is 4 digits
 
-        callback(numbers, mqtt_topic, daemon, True)
+        callback(numbers, mqtt_topic, daemon, True, device_name, pi)
         time.sleep(delay)
    

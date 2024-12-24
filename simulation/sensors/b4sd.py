@@ -63,7 +63,7 @@ def random_number_generator():
     while True:
         yield random.randint(0, 9999)  # Generiše broj između 0 i 9999
 
-def run_segment_loop(display, delay, callback, stop_event, mqtt_topic, daemon):
+def run_segment_loop(display, delay, callback, stop_event, mqtt_topic, daemon, device_name, pi):
     """
     Continuously update the 7-segment display based on a number generator.
 
@@ -83,7 +83,7 @@ def run_segment_loop(display, delay, callback, stop_event, mqtt_topic, daemon):
                 display.activate_digit(digit_index)
                 display.display_number(int(char))
 
-            callback(number_str, mqtt_topic, daemon, False)
+            callback(number_str, mqtt_topic, daemon, False, device_name, pi)
             time.sleep(delay)
 
             #NOTE: this logic probably is not good

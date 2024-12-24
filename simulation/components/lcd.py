@@ -5,7 +5,7 @@ from simulators.lcd import run_lcd_simulation
 import paho.mqtt.client as mqtt
 
 
-def lcd_callback(state, mqtt_topic, daemon, simulated):
+def lcd_callback(state, mqtt_topic, daemon, simulated, device_name, pi):
     """
     Callback to process the button (door sensor) state and send it via MQTT.
 
@@ -21,8 +21,9 @@ def lcd_callback(state, mqtt_topic, daemon, simulated):
     message = {
         "timestamp": timestamp,
         "state": state,
-        "simulated": simulated
-        # TODO : missing device info [on all components not just button.py]      
+        "simulated": simulated,
+        "device": device_name,
+        "pi": pi
     }
     
     daemon.add_data(message, mqtt_topic)
@@ -31,14 +32,16 @@ def lcd_callback(state, mqtt_topic, daemon, simulated):
 
 def run_button(settings, threads, stop_event, daemon):
     mqtt_topic = settings['topic']
+    device_name = settings['device']
+    pi = settings['pi']
     if settings['simulated']:
-        lcd_thread = threading.Thread(target=run_lcd_simulation, args=(2, lcd_callback, stop_event, mqtt_topic, daemon))
+        lcd_thread = threading.Thread(target=run_lcd_simulation, args=(2, lcd_callback, stop_event, mqtt_topic, daemon, device_name, pi))
         lcd_thread.start()
         threads.append(lcd_thread)
     else:
         from simulation.sensors.lcd import Adafruit_CharLCD, run_loop
         sensor = Adafruit_CharLCD(settings['pin'])
         #NOTE: pins of sensor not set?
-        lcd_thread = threading.Thread(target=run_loop, args=(sensor, 0.2, lcd_callback, stop_event, mqtt_topic, daemon))
+        lcd_thread = threading.Thread(target=run_loop, args=(sensor, 0.2, lcd_callback, stop_event, mqtt_topic, daemon, device_name, pi))
         lcd_thread.start()
         threads.append(lcd_thread)

@@ -1,7 +1,7 @@
 import random
 import time
 
-def run_pir_simulator(delay, callback, stop_event, mqtt_topic, daemon):
+def run_pir_simulator(delay, callback, stop_event, mqtt_topic, daemon, device_name, pi):
     """
     Simulates the door buzzer behavior by cycling through ON and OFF states.
 
@@ -17,7 +17,7 @@ def run_pir_simulator(delay, callback, stop_event, mqtt_topic, daemon):
         state = random.choice(states)
 
         # Invoke the callback to handle the simulated state
-        callback(state, mqtt_topic, daemon, True)
+        callback(state, mqtt_topic, daemon, True, device_name, pi)
 
         # Wait for the next cycle
         time.sleep(delay)

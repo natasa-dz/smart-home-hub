@@ -65,8 +65,8 @@ class UltrasonicSensor:
         """Clean up GPIO settings."""
         GPIO.cleanup()
 
-def run_uds_loop(uds, delay, callback, stop_event, mqtt_topic, daemon):
+def run_uds_loop(uds, delay, callback, stop_event, mqtt_topic, daemon, device_name, pi):
     while not stop_event.is_set():
         distance = uds.get_distance()
-        callback(distance, mqtt_topic, daemon, False)
+        callback(distance, mqtt_topic, daemon, False, device_name, pi)
         time.sleep(delay)  # Delay between measurements

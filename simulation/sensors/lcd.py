@@ -208,7 +208,7 @@ class Adafruit_CharLCD(object):
         else:
             return "DISPLAY_OFF"
         
-def run_loop(sensor, delay, callback, stop_event, mqtt_topic, daemon):
+def run_loop(sensor, delay, callback, stop_event, mqtt_topic, daemon, device_name, pi):
     """
     Continuously updates the LCD display or checks a state.
     
@@ -221,7 +221,7 @@ def run_loop(sensor, delay, callback, stop_event, mqtt_topic, daemon):
         while not stop_event.is_set():
             # Invoke the callback to update or check the state
             state = sensor.read_state()
-            callback(state, mqtt_topic, daemon, False)  # Process the state
+            callback(state, mqtt_topic, daemon, False, device_name, pi)  # Process the state
             
             # Wait for the specified delay before next iteration
             time.sleep(delay)

@@ -1,7 +1,7 @@
 import time
 import threading
 
-def run_lcd_simulation(delay, callback, stop_event, mqtt_topic, daemon):
+def run_lcd_simulation(delay, callback, stop_event, mqtt_topic, daemon, device_name, pi):
     """
     Simulate an LCD display updating its state.
 
@@ -17,7 +17,7 @@ def run_lcd_simulation(delay, callback, stop_event, mqtt_topic, daemon):
                 break
 
             # Simulate the current state
-            callback(state, mqtt_topic, daemon, True)
+            callback(state, mqtt_topic, daemon, True, device_name, pi)
             # Wait before switching to the next state
             time.sleep(delay)
 

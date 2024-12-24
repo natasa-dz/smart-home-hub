@@ -5,7 +5,7 @@ import json
 from simulators.dht import run_dht_simulator
 
 
-def dht_callback(humidity, temperature, code, mqtt_topic, daemon, simulated):
+def dht_callback(humidity, temperature, code, mqtt_topic, daemon, simulated, device_name, pi):
     t = time.localtime()
     timestamp = time.strftime('%Y-%m-%d %H:%M:%S', t)
     
@@ -15,7 +15,9 @@ def dht_callback(humidity, temperature, code, mqtt_topic, daemon, simulated):
         "code": code,
         "temperature": temperature,
         "humidity": humidity,
-        "simulated": simulated
+        "simulated": simulated,
+        "device": device_name,
+        "pi": pi
     }
 
     daemon.add_data(message, mqtt_topic)
@@ -25,14 +27,16 @@ def dht_callback(humidity, temperature, code, mqtt_topic, daemon, simulated):
 
 def run_dht(settings, threads, stop_event, daemon):
         mqtt_topic = settings['topic']
+        device_name = settings['device']
+        pi = settings['pi']
 
         if settings['simulated']:
-            dht1_thread = threading.Thread(target = run_dht_simulator, args=(2, dht_callback, stop_event, mqtt_topic, daemon))
+            dht1_thread = threading.Thread(target = run_dht_simulator, args=(2, dht_callback, stop_event, mqtt_topic, daemon, device_name, pi))
             dht1_thread.start()
             threads.append(dht1_thread)
         else:
             from simulation.sensors.dht import run_dht_loop, DHT
             dht = DHT(settings['pin'])
-            dht1_thread = threading.Thread(target=run_dht_loop, args=(dht, 2, dht_callback, stop_event, mqtt_topic, daemon))
+            dht1_thread = threading.Thread(target=run_dht_loop, args=(dht, 2, dht_callback, stop_event, mqtt_topic, daemon, device_name, pi))
             dht1_thread.start()
             threads.append(dht1_thread)

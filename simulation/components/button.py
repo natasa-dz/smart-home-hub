@@ -5,7 +5,7 @@ from simulators.button import run_button_simulator
 import paho.mqtt.client as mqtt
 
 
-def button_callback(button_state, door_state, mqtt_topic, daemon, simulated):
+def button_callback(button_state, door_state, mqtt_topic, daemon, simulated, device_name, pi):
     """
     Callback to process the button (door sensor) state and send it via MQTT.
 
@@ -22,8 +22,9 @@ def button_callback(button_state, door_state, mqtt_topic, daemon, simulated):
         "timestamp": timestamp,
         "button_state": button_state,
         "door_state": door_state,
-        "simulated": simulated
-        # TODO : missing device info [on all components not just button.py]      
+        "simulated": simulated,
+        "device": device_name,
+        "pi": pi    
     }
     
     daemon.add_data(message, mqtt_topic)
@@ -40,13 +41,15 @@ def run_button(settings, threads, stop_event, daemon):
         stop_event (threading.Event): Event to signal thread termination.
     """
     mqtt_topic = settings['topic']
+    device_name = settings['device']
+    pi = settings['pi']
     if settings['simulated']:
-        button_thread = threading.Thread(target=run_button_simulator, args=(2, button_callback, stop_event, mqtt_topic, daemon))
+        button_thread = threading.Thread(target=run_button_simulator, args=(2, button_callback, stop_event, mqtt_topic, daemon, device_name, pi))
         button_thread.start()
         threads.append(button_thread)
     else:
         from simulation.sensors.button import DoorSensor, run_button_loop
         sensor = DoorSensor(settings['pin'])
-        button_thread = threading.Thread(target=run_button_loop, args=(sensor, 0.2, button_callback, stop_event, mqtt_topic, daemon))
+        button_thread = threading.Thread(target=run_button_loop, args=(sensor, 0.2, button_callback, stop_event, mqtt_topic, daemon, device_name, pi))
         button_thread.start()
         threads.append(button_thread)

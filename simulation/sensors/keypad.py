@@ -63,7 +63,7 @@ class Keypad:
         GPIO.cleanup(self.row_pins + self.col_pins)
 
 
-def run_keypad_loop(keypad, delay, callback, stop_event, mqtt_topic, daemon):
+def run_keypad_loop(keypad, delay, callback, stop_event, mqtt_topic, daemon, device_name, pi):
     """
     Monitors the keypad and triggers the callback with the pressed key state.
 
@@ -78,7 +78,7 @@ def run_keypad_loop(keypad, delay, callback, stop_event, mqtt_topic, daemon):
         key = keypad.read_keys()
 
         if key:  # If a key is pressed
-            callback(key, mqtt_topic, daemon, False)  # Call the callback with the pressed key
+            callback(key, mqtt_topic, daemon, False, device_name, pi)  # Call the callback with the pressed key
 
         # Check if the stop event is set, and break the loop if so
         if stop_event.is_set():

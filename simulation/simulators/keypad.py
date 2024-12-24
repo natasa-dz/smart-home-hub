@@ -1,7 +1,7 @@
 import random
 import time
 
-def run_keypad_simulator(delay, callback, stop_event, mqtt_topic, daemon):
+def run_keypad_simulator(delay, callback, stop_event, mqtt_topic, daemon, device_name, pi):
     """
     Simulates the behavior of a keypad by randomly selecting keys.
 
@@ -17,7 +17,7 @@ def run_keypad_simulator(delay, callback, stop_event, mqtt_topic, daemon):
         key = random.choice(keys)
 
         # Invoke the callback with the selected key
-        callback(key, mqtt_topic, daemon, True)
+        callback(key, mqtt_topic, daemon, True, device_name, pi)
 
         # Wait for the specified delay before the next key press
         time.sleep(delay)

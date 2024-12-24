@@ -2,7 +2,7 @@ import time
 import threading
 import random
 
-def run_ir_sensor_simulation(delay, callback, stop_event, mqtt_topic, daemon):
+def run_ir_sensor_simulation(delay, callback, stop_event, mqtt_topic, daemon, device_name, pi):
     """
     Simulate an IR sensor detecting or clearing an object.
 
@@ -17,6 +17,6 @@ def run_ir_sensor_simulation(delay, callback, stop_event, mqtt_topic, daemon):
         state = random.choice(states)
 
         # Trigger the callback with the simulated state
-        callback(state, mqtt_topic, daemon, True)
+        callback(state, mqtt_topic, daemon, True, device_name, pi)
         # Wait for the specified delay before the next state change
         time.sleep(delay)

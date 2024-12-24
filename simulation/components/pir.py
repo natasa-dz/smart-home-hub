@@ -24,7 +24,7 @@ def pir_callback(state, mqtt_topic, daemon, simulated):
     daemon.add_data(message, mqtt_topic)
 
 
-def dpir_callback(state, mqtt_topic, daemon, simulated):
+def dpir_callback(state, mqtt_topic, daemon, simulated, device_name, pi):
     t = time.localtime()
     timestamp = time.strftime('%Y-%m-%d %H:%M:%S', t)
 
@@ -35,7 +35,9 @@ def dpir_callback(state, mqtt_topic, daemon, simulated):
         "timestamp": timestamp,
         "pir_state": state,
         "door_state": door_state,
-        "simulated": simulated
+        "simulated": simulated,
+        "device": device_name,
+        "pi": pi
     }
     daemon.add_data(message, mqtt_topic)
 
@@ -43,20 +45,22 @@ def dpir_callback(state, mqtt_topic, daemon, simulated):
 
 def run_pir(settings, threads, stop_event, daemon, is_door=False):
     mqtt_topic = settings['topic']
+    device_name = settings['device'],
+    pi = settings['pi']
     
     if settings['simulated']:
         if is_door:
-            pir_thread = threading.Thread(target=run_pir_simulator, args=(2, dpir_callback, stop_event, mqtt_topic, daemon))
+            pir_thread = threading.Thread(target=run_pir_simulator, args=(2, dpir_callback, stop_event, mqtt_topic, daemon, device_name, pi))
         else:
-            pir_thread = threading.Thread(target=run_pir_simulator, args=(2, pir_callback, stop_event, mqtt_topic, daemon))
+            pir_thread = threading.Thread(target=run_pir_simulator, args=(2, pir_callback, stop_event, mqtt_topic, daemon, device_name, pi))
         pir_thread.start()
         threads.append(pir_thread)
     else:
         from simulation.sensors.pir import run_pir_loop, PIR
         pir = PIR(settings['pin'])
         if is_door:
-            pir_thread = threading.Thread(target=run_pir_loop, args=(pir, 2, dpir_callback, stop_event, mqtt_topic, daemon))
+            pir_thread = threading.Thread(target=run_pir_loop, args=(pir, 2, dpir_callback, stop_event, mqtt_topic, daemon, device_name, pi))
         else:
-            pir_thread = threading.Thread(target=run_pir_loop, args=(pir, 2, pir_callback, stop_event, mqtt_topic, daemon))
+            pir_thread = threading.Thread(target=run_pir_loop, args=(pir, 2, pir_callback, stop_event, mqtt_topic, daemon, device_name, pi))
         pir_thread.start()
         threads.append(pir_thread)
