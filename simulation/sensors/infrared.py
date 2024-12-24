@@ -34,7 +34,7 @@ class IRSensor:
         GPIO.cleanup(self.pin)
 
 
-def run_ir_sensor_loop(sensor, delay, callback, stop_event):
+def run_ir_sensor_loop(sensor, delay, callback, stop_event, mqtt_topic, daemon):
     """
     Monitors the IR sensor and triggers a callback based on its state.
 
@@ -50,7 +50,7 @@ def run_ir_sensor_loop(sensor, delay, callback, stop_event):
             state = sensor.read_state()
 
             # Invoke the callback with the current state
-            callback(state)
+            callback(state, mqtt_topic, daemon, False)
 
             # Wait for the specified delay before the next check
             time.sleep(delay)
