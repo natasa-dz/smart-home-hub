@@ -54,7 +54,7 @@ class Gyroscope:
         pass  # Nothing to clean up for the MPU6050 sensor in this case
 
 
-def run_gyroscope_loop(gyroscope, delay, callback, stop_event):
+def run_gyroscope_loop(gyroscope, delay, callback, stop_event, mqtt_topic, daemon):
     """
     Monitors the gyroscope and triggers the callback with the gyroscope data.
 
@@ -74,21 +74,8 @@ def run_gyroscope_loop(gyroscope, delay, callback, stop_event):
 
         # If there's any change in data, invoke the callback
         if gyro_data or accel_data:
-            callback(gyro_data, accel_data)
+            callback(gyro_data, accel_data, mqtt_topic, daemon, False)
 
         # Wait for the specified delay before the next reading
         time.sleep(delay)  # Delay between checks
-
-
-# Example callback function that handles the gyroscope data
-def handle_gyroscope_data(gyro_data, accel_data):
-    """
-    Example callback function to handle gyroscope data.
-    
-    Args:
-        gyro_data (dict): Gyroscope data (x, y, z).
-        accel_data (dict): Accelerometer data (x, y, z).
-    """
-    print("Gyroscope Data: ", gyro_data)
-    print("Accelerometer Data: ", accel_data)
 

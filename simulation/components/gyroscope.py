@@ -1,0 +1,41 @@
+import threading
+import time
+import json
+from simulators.gyroscope import run_gyroscope_simulation
+import paho.mqtt.client as mqtt
+
+
+def gyroscope_callback(gyro_data, accel_data, mqtt_topic, daemon, simulated):
+
+    t = time.localtime()
+    timestamp = time.strftime('%Y-%m-%d %H:%M:%S', t)
+    
+    # Prepare the message payload
+    message = {
+        "timestamp": timestamp,
+        "gyro_data": gyro_data,
+        "accel_data": accel_data,
+        "simulated": simulated
+        # TODO : missing device info [on all components not just button.py]      
+    }
+    
+    daemon.add_data(message, mqtt_topic)
+
+
+
+def run_gyroscope(settings, threads, stop_event, daemon):
+    
+    mqtt_topic = settings['topic']
+
+    if settings['simulated']:
+        gyroscope_thread = threading.Thread(target=run_gyroscope_simulation, args=(2, gyroscope_callback, stop_event, mqtt_topic, daemon))
+        gyroscope_thread.start()
+        threads.append(gyroscope_thread)
+    else:
+        from simulation.sensors.gyroscope import Gyroscope, run_gyroscope_loop
+        # NOTE: address of sensor not set?
+        gyroscope = Gyroscope()
+        gyroscope_thread = threading.Thread(target=run_gyroscope_loop, args=(gyroscope, 0.2, gyroscope_callback, stop_event, mqtt_topic, daemon))
+        gyroscope_thread.start()
+        threads.append(gyroscope_thread)
+        
