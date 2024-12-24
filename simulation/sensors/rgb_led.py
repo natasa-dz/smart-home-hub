@@ -53,7 +53,7 @@ class RGBLED:
         self.blue_pwm.stop()
         GPIO.cleanup([self.red_pin, self.green_pin, self.blue_pin])
 
-def run_rgb_led_loop(rgb_led, delay, callback, stop_event):
+def run_rgb_led_loop(rgb_led, delay, callback, stop_event, mqtt_topic, daemon):
     """
     Monitors the RGB LED and triggers the callback with the color state.
 
@@ -67,35 +67,35 @@ def run_rgb_led_loop(rgb_led, delay, callback, stop_event):
         # For example, cycling through different colors
         # This can be customized as per your requirement
         rgb_led.set_color(255, 0, 0)  # Red
-        callback("Red")
+        callback("Red", mqtt_topic, daemon, False)
         time.sleep(delay)
 
         rgb_led.set_color(0, 255, 0)  # Green
-        callback("Green")
+        callback("Green", mqtt_topic, daemon, False)
         time.sleep(delay)
 
         rgb_led.set_color(0, 0, 255)  # Blue
-        callback("Blue")
+        callback("Blue", mqtt_topic, daemon, False)
         time.sleep(delay)
 
         rgb_led.set_color(255, 255, 0)  # Yellow (Red + Green)
-        callback("Yellow")
+        callback("Yellow", mqtt_topic, daemon, False)
         time.sleep(delay)
 
         rgb_led.set_color(0, 255, 255)  # Cyan (Green + Blue)
-        callback("Cyan")
+        callback("Cyan", mqtt_topic, daemon, False)
         time.sleep(delay)
 
         rgb_led.set_color(255, 0, 255)  # Magenta (Red + Blue)
-        callback("Magenta")
+        callback("Magenta", mqtt_topic, daemon, False)
         time.sleep(delay)
 
         rgb_led.set_color(255, 255, 255)  # White (All colors)
-        callback("White")
+        callback("White", mqtt_topic, daemon, False)
         time.sleep(delay)
 
         rgb_led.set_color(0, 0, 0)  # Off (All colors off)
-        callback("Off")
+        callback("Off", mqtt_topic, daemon, False)
         time.sleep(delay)
 
         # Check if the stop event is set, and break the loop if so
