@@ -8,88 +8,88 @@
     },
 
 
-
+    // -----PI1
 
    "RDHT1": {
         "simulated": true,
         "pin": 17,
-        "topic" : "test_topic",
         "name": "RDHT1",
+        "topic" : "test_topic",
         "pi":1
     },
    "RDHT2": {
         "simulated": true,
         "pin": 1,
-        "topic" : "test_topic",
         "name": "RDHT2",
+        "topic" : "test_topic",
         "pi":1
     },
    "RPIR1": {
         "simulated": true,
         "pin": 18,
-        "topic" : "test_topic",
         "name": "RPIR1",
+        "topic" : "test_topic",
         "pi":1
     },
    "RPIR2": {
         "simulated": true,
         "pin": 27,
-        "topic" : "test_topic",
         "name": "RPIR2",
+        "topic" : "test_topic",
         "pi":1
     },
-  "DPIR1": {
+    "DPIR1": {
         "simulated": true,
         "pin": 22,
-        "topic" : "test_topic",
         "name": "DPIR1",
+        "topic" : "test_topic",
         "pi":1
     },
-   "DMS1": {
+    "DMS1": {
         "simulated": true,
         "rows": [25, 8, 7, 1],
         "columns": [12, 16, 20, 21],
-        "topic" : "test_topic",
         "name": "DMS1",
+        "topic" : "test_topic",
         "pi":1
     },
-   "DB": {
+    "DB": {
         "simulated": true,
         "pin": 24,
-        "topic" : "test_topic",
         "name": "DB",
+        "topic" : "test_topic",
         "pi":1
     },
-     "DUS1": {
+    "DUS1": {
         "simulated": true,
         "trigger_pin": 5,
         "echo_pin": 6,
-        "topic" : "test_topic",
         "name": "DUS1",
+        "topic" : "test_topic",
         "pi":1
     },
-   "DL": {
+    "DL": {
         "simulated": true,
         "pin": 12,
-        "topic" : "test_topic",
         "name": "DL",
+        "topic" : "test_topic",
         "pi":1
     },
-  "DS1": {
+    "DS1": {
         "simulated": true,
         "pin": 25,
-        "topic" : "test_topic",
         "name": "DS1",
+        "topic" : "test_topic",
         "pi":1
     },
 
-
-  // ------------------ PIR 2 i PIR 3
+    // -----PI2
 
     "DS2": {
         "simulated": true,
         "port_button": 18,
         "name": "DS2",
+        "topic" : "test_topic",
         "pi": 2
     },
 
@@ -97,6 +97,7 @@
         "simulated": true,
         "pi": 2,
         "name": "DUS2",
+        "topic" : "test_topic",
         "trig": 23,
         "echo": 24
     },
@@ -105,6 +106,7 @@
         "simulated": true,
         "pin": 23,
         "name": "DPIR2",
+        "topic" : "test_topic",
         "pi": 2
     },
 
@@ -112,6 +114,7 @@
         "simulated": true,
         "pin": 17,
         "name": "GDHT",
+        "topic" : "test_topic",
         "pi": 2
     },
 
@@ -119,59 +122,71 @@
         "simulated": true,
         "pin": 23,
         "name": "GLCD",
+        "topic" : "test_topic",
         "pi": 2
     },
     "GSG": {
         "simulated": true,
         "pin": 23,
         "name": "GSG",
+        "topic" : "test_topic",
         "pi": 2
     },
     "RPIR3": {
         "simulated": true,
         "pin": 18,
         "name": "RPIR3",
+        "topic" : "test_topic",
         "pi": 2
     },
     "RDHT3": {
         "simulated": true,
         "pin": 17,
         "pi": 2,
-        "name": "RDHT3"
+        "name": "RDHT3",
+        "topic" : "test_topic"
     },
+
+    // -----PI3
 
     "B4SD": {
         "simulated": true,
         "name": "B4SD",
+        "topic" : "test_topic",
         "pi": 3
     },
     "RPIR4": {
         "simulated": true,
         "pin": 18,
         "name": "RPIR4",
+        "topic" : "test_topic",
         "pi": 3
     },
     "RDHT4": {
         "simulated": true,
         "pin": 17,
         "pi": 3,
-        "name": "RDHT4"
+        "name": "RDHT4",
+        "topic" : "test_topic"
     },
     "BB": {
         "simulated": true,
         "name": "BB",
+        "topic" : "test_topic",
         "pi": 3,
         "pin": 18,
     },
     "BIR": {
         "simulated": true,
         "name": "BIR",
+        "topic" : "test_topic",
         "pi": 3,
         "pin": 18
     },
     "BRGB": {
         "simulated": true,
         "name": "BRGB",
+        "topic" : "test_topic",
         "pi": 3,
         "pin": 18
     }
