@@ -30,7 +30,7 @@ def lcd_callback(state, mqtt_topic, daemon, simulated, device_name, pi):
 
 
 
-def run_button(settings, threads, stop_event, daemon):
+def run_lcd(settings, threads, stop_event, daemon):
     mqtt_topic = settings['topic']
     device_name = settings['device']
     pi = settings['pi']

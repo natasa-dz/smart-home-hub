@@ -174,7 +174,7 @@
         "name": "BB",
         "topic" : "test_topic",
         "pi": 3,
-        "pin": 18,
+        "pin": 18
     },
     "BIR": {
         "simulated": true,
