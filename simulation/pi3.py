@@ -60,7 +60,7 @@ def get_singleton_daemon(mqtt_client ,batch_interval):
     return daemon
 
 
-def menu(settings, threads, stop_event, mqtt_client):
+def menu(settings, threads, stop_event):
     """
     Display a menu to control specific devices.
     """
