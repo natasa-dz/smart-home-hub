@@ -93,12 +93,12 @@ def parseCheckCode(code):
         return "DHTLIB_INVALID_VALUE"
 
 
-def run_dht_loop(dht, delay, callback, stop_event):
+def run_dht_loop(dht, delay, callback, stop_event, mqtt_topic, daemon, device_name, pi):
     while True:
         check = dht.readDHT11()
         code = parseCheckCode(check)
         humidity, temperature = dht.humidity, dht.temperature
-        callback(humidity, temperature, code)
+        callback(humidity, temperature, code, mqtt_topic, daemon, False, device_name, pi)
         if stop_event.is_set():
             break
         time.sleep(delay)  # Delay between readings

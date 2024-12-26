@@ -1,53 +1,66 @@
 import threading
 import time
+import paho.mqtt.client as mqtt
+import json
+from simulators.pir import run_pir_simulator
 
-from simulation.simulators.pir import run_pir_simulator
 
-def pir_callback(state):
+def pir_callback(state, mqtt_topic, daemon, simulated):
     """
     Handle the motion state detected by the PIR sensor.
     Args:
         state (str): "MOTION" or "NO MOTION".
     """
     t = time.localtime()
-    print("=" * 20+" PIR SIMULATION "+"=" * 20)
-    print(f"Timestamp: {time.strftime('%H:%M:%S', t)}")
-    print(f"PIR Sensor State: {state}")
+    timestamp = time.strftime('%Y-%m-%d %H:%M:%S', t)
+    
+    # Prepare the message payload
+    message = {
+        "timestamp": timestamp,
+        "pir_state": state,
+        "simulated": simulated
+    }
+
+    daemon.add_data(message, mqtt_topic)
 
 
-def dpir_callback(state):
-    """
-    Handle the motion state detected by the PIR sensor.
-    Args:
-        state (str): "MOTION" or "NO MOTION".
-    """
+def dpir_callback(state, mqtt_topic, daemon, simulated, device_name, pi):
     t = time.localtime()
-    print("=" * 20+" PIR SIMULATION "+"=" * 20)
-    print(f"Timestamp: {time.strftime('%H:%M:%S', t)}")
+    timestamp = time.strftime('%Y-%m-%d %H:%M:%S', t)
+
     door_state = "OPEN " if state == "MOTION" else "CLOSED"
-    print(f"PIR Sensor State: {state}")
-    print(f"DOOR STATE: {door_state}\n")
+
+    # Prepare the message payload
+    message = {
+        "timestamp": timestamp,
+        "pir_state": state,
+        "door_state": door_state,
+        "simulated": simulated,
+        "device": device_name,
+        "pi": pi
+    }
+    daemon.add_data(message, mqtt_topic)
 
 
-def run_pir(settings, threads, stop_event, is_door=False):
+
+def run_pir(settings, threads, stop_event, daemon, is_door=False):
+    mqtt_topic = settings['topic']
+    device_name = settings['device'],
+    pi = settings['pi']
+    
     if settings['simulated']:
-        print("\nStarting PIR simulator")
         if is_door:
-            pir_thread = threading.Thread(target=run_pir_simulator, args=(2, dpir_callback, stop_event))
+            pir_thread = threading.Thread(target=run_pir_simulator, args=(2, dpir_callback, stop_event, mqtt_topic, daemon, device_name, pi))
         else:
-            pir_thread = threading.Thread(target=run_pir_simulator, args=(2, pir_callback, stop_event))
+            pir_thread = threading.Thread(target=run_pir_simulator, args=(2, pir_callback, stop_event, mqtt_topic, daemon, device_name, pi))
         pir_thread.start()
         threads.append(pir_thread)
-        print("\nPIR simulator started")
     else:
-        # For actual hardware integration (if needed), you would use GPIO control here
         from simulation.sensors.pir import run_pir_loop, PIR
-        print("Starting PIR loop")
         pir = PIR(settings['pin'])
         if is_door:
-            pir_thread = threading.Thread(target=run_pir_loop, args=(pir, 2, dpir_callback, stop_event))
+            pir_thread = threading.Thread(target=run_pir_loop, args=(pir, 2, dpir_callback, stop_event, mqtt_topic, daemon, device_name, pi))
         else:
-            pir_thread = threading.Thread(target=run_pir_loop, args=(pir, 2, pir_callback, stop_event))
+            pir_thread = threading.Thread(target=run_pir_loop, args=(pir, 2, pir_callback, stop_event, mqtt_topic, daemon, device_name, pi))
         pir_thread.start()
         threads.append(pir_thread)
-        print("PIR loop started")

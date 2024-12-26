@@ -1,7 +1,7 @@
 import random
 import time
 
-def run_led_simulator(delay, callback, stop_event):
+def run_led_simulator(delay, callback, stop_event, mqtt_topic, daemon, device_name, pi):
     """
     Simulates the LED light behavior based on the door state.
 
@@ -19,7 +19,7 @@ def run_led_simulator(delay, callback, stop_event):
         door_state = random.choice(states)
 
         # Invoke the callback to process the current state
-        callback(door_state)
+        callback(door_state, mqtt_topic, daemon, True, device_name, pi)
 
         # Wait for the specified delay before the next state
         time.sleep(delay)
