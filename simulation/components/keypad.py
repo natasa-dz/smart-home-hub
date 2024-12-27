@@ -23,7 +23,7 @@ def keypad_callback(key, mqtt_topic, daemon, simulated, device_name, pi):
 
 def run_keypad(settings, threads, stop_event, daemon):
     mqtt_topic = settings['topic']
-    device_name = settings['device']
+    device_name = settings['name']
     pi = settings['pi']
 
     if settings['simulated']:

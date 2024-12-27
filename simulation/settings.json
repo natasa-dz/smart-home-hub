@@ -3,7 +3,7 @@
     "INFLUXDB": {
         "URL":  "http://localhost:8086",
         "TOKEN": "your-token-here",
-        "ORG": "your-org-here", //TODO: HANDLE THESE TO BE REAL DATA
+        "ORG": "your-org-here", 
         "BUCKET": "sensor_data"
     },
 
@@ -17,8 +17,13 @@
     },
 
 
-    // -----PI1
-
+    "DMS": {
+        "simulated": true,
+        "pin": 15,
+        "name": "DMS",
+        "topic" : "DMS",
+        "pi":1
+    },
    "RDHT1": {
         "simulated": true,
         "pin": 17,
@@ -92,7 +97,7 @@
         "pi":1
     },
 
-    // -----PI2
+
 
     "DS2": {
         "simulated": true,
@@ -156,7 +161,6 @@
         "topic" : "RDHT3"
     },
 
-    // -----PI3
 
     "B4SD": {
         "simulated": true,
