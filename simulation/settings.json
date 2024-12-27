@@ -1,5 +1,14 @@
 {
 
+    "INFLUXDB": {
+        "URL":  "http://localhost:8086",
+        "TOKEN": "your-token-here",
+        "ORG": "your-org-here", //TODO: HANDLE THESE TO BE REAL DATA
+        "BUCKET": "sensor_data"
+    },
+
+
+
     "BATCH_INTERVAL": 5,
     "MQTT": {
         "host": "localhost",
