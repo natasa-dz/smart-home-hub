@@ -41,7 +41,7 @@ def run_button(settings, threads, stop_event, daemon):
         stop_event (threading.Event): Event to signal thread termination.
     """
     mqtt_topic = settings['topic']
-    device_name = settings['device']
+    device_name = settings['name']
     pi = settings['pi']
     if settings['simulated']:
         button_thread = threading.Thread(target=run_button_simulator, args=(2, button_callback, stop_event, mqtt_topic, daemon, device_name, pi))

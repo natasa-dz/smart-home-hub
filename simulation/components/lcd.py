@@ -32,7 +32,7 @@ def lcd_callback(state, mqtt_topic, daemon, simulated, device_name, pi):
 
 def run_lcd(settings, threads, stop_event, daemon):
     mqtt_topic = settings['topic']
-    device_name = settings['device']
+    device_name = settings['name']
     pi = settings['pi']
     if settings['simulated']:
         lcd_thread = threading.Thread(target=run_lcd_simulation, args=(2, lcd_callback, stop_event, mqtt_topic, daemon, device_name, pi))

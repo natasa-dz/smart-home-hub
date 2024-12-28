@@ -1,6 +1,18 @@
 {
 
+    "FLASK_PORT": 5000,
+
+    "INFLUXDB": {
+        "URL":  "http://localhost:8086",
+        "TOKEN": "9SNIy2GXj55k9HVnsuiwm1I3sYxULokEG0OkZwOx6QE1qXsxTwHkTYX4YI3-IXlTTtgI8JBUeTiM-x6USfeyyg==",
+        "ORG": "IOT-gr3-team6", 
+        "BUCKET": "sensor_data"
+    },
+
+
+
     "BATCH_INTERVAL": 5,
+
     "MQTT": {
         "host": "localhost",
         "port": 1883,
@@ -8,8 +20,13 @@
     },
 
 
-    // -----PI1
-
+    "DMS": {
+        "simulated": true,
+        "pin": 15,
+        "name": "DMS",
+        "topic" : "DMS",
+        "pi":1
+    },
    "RDHT1": {
         "simulated": true,
         "pin": 17,
@@ -83,7 +100,7 @@
         "pi":1
     },
 
-    // -----PI2
+
 
     "DS2": {
         "simulated": true,
@@ -147,7 +164,6 @@
         "topic" : "RDHT3"
     },
 
-    // -----PI3
 
     "B4SD": {
         "simulated": true,

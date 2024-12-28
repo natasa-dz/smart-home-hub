@@ -18,6 +18,8 @@ from components.bs4d import run_segments
 from components.infrared import run_infrared
 from components.rgb_led import run_rgb_led
 
+daemon = None
+
 def get_singleton_daemon(mqtt_client ,batch_interval):
     global daemon
     if daemon is None:
@@ -175,7 +177,7 @@ if __name__ == "__main__":
     daemon = get_singleton_daemon(mqtt_client, settings['BATCH_INTERVAL'])
     daemon.start()
     try:
-        menu(settings, threads, stop_event, mqtt_client)
+        menu(settings, threads, stop_event)
     except KeyboardInterrupt:
         print("\nStopping app...")
     finally:

@@ -26,7 +26,7 @@ def rgb_led_callback(color_name, mqtt_topic, daemon, simulated, device_name, pi)
 def run_rgb_led(settings, threads, stop_event, daemon):
   
     mqtt_topic = settings['topic']
-    device_name = settings['device']
+    device_name = settings['name']
     pi = settings['pi']
 
     if settings['simulated']:

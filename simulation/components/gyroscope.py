@@ -27,7 +27,7 @@ def gyroscope_callback(gyro_data, accel_data, mqtt_topic, daemon, simulated, dev
 def run_gyroscope(settings, threads, stop_event, daemon):
     
     mqtt_topic = settings['topic']
-    device_name = settings['deivce']
+    device_name = settings['name']
     pi = settings['pi']
 
     if settings['simulated']:
