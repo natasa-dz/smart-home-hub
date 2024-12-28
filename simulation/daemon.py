@@ -12,19 +12,21 @@ class SensorDaemon:
 
 
     def send_batch(self):
-        """Slanje batch podataka putem MQTT."""
+        """Send batch data using MQTT."""
         while True:
             with self.batch_lock:
                 if self.batch_data:
                     for topic, data in self.batch_data:
-                        result = self.mqtt_client.publish(topic, json.dumps(data))
-                        if result.rc == mqtt.MQTT_ERR_SUCCESS:
-                            print("Message successfully published!")
-                        else:
-                            print(f"Failed to publish message. Error code: {result.rc}")
+                        self.mqtt_client.publish(topic, json.dumps(data))
+                        # result = self.mqtt_client.publish(topic, json.dumps(data))
+                    #     if result.rc == mqtt.MQTT_ERR_SUCCESS:
+                    #         print("Message successfully published!")
+                    #     else:
+                    #         print(f"Failed to publish message. Error code: {result.rc}")
 
-                    # Isprazni batch nakon slanja
-                    print("="*20 + "BATCH DATA" + "="*20)
+                    # Empty batch after sending it
+                    print("Batch size: ", len(self.batch_data))
+                    print("="*20 + "BATCH DATA JUST SENT" + "="*20)
                     print(self.batch_data)
                     print("="*50 + "\n\n")
 
@@ -40,7 +42,7 @@ class SensorDaemon:
 
     def start(self):
         
-        # Pokretanje niti za slanje batch podataka
+        # Start thread to send batch data
         batch_thread = threading.Thread(target=self.send_batch, daemon=True)
         batch_thread.start()
 

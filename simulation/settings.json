@@ -1,15 +1,18 @@
 {
 
+    "FLASK_PORT": 5000,
+
     "INFLUXDB": {
         "URL":  "http://localhost:8086",
-        "TOKEN": "your-token-here",
-        "ORG": "your-org-here", 
+        "TOKEN": "9SNIy2GXj55k9HVnsuiwm1I3sYxULokEG0OkZwOx6QE1qXsxTwHkTYX4YI3-IXlTTtgI8JBUeTiM-x6USfeyyg==",
+        "ORG": "IOT-gr3-team6", 
         "BUCKET": "sensor_data"
     },
 
 
 
     "BATCH_INTERVAL": 5,
+
     "MQTT": {
         "host": "localhost",
         "port": 1883,
