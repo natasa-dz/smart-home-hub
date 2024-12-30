@@ -112,8 +112,9 @@ def create_influxdb_bucket(retention_policy="30d"):
         print(f"Error creating bucket: {e}")
 
 
-
-
+# grafana credentials (username, password): admin, admin
+# DUSAN TOKEN -> 9SNIy2GXj55k9HVnsuiwm1I3sYxULokEG0OkZwOx6QE1qXsxTwHkTYX4YI3-IXlTTtgI8JBUeTiM-x6USfeyyg==
+# NATASA TOKEN -> cGiUjLiBHYb91wuA8yxn_aQzcwYNT4UrzRu41K3XC-Ut9a4K4KY3VFeLSgBvJ6uHcZTcqQn9xJH71VBUFDoayA==
 if __name__ == "__main__":
     settings = load_settings()
     initialize_server(settings.get('INFLUXDB', {}), settings['FLASK_PORT'])

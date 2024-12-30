@@ -1,0 +1,212 @@
+--- DS1 query
+
+1. Count PRESSED x RELEASED:
+
+pressed_count = from(bucket: "sensor_data")
+  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+  |> filter(fn: (r) => r["topic"] == "DS1")
+  |> filter(fn: (r) => r["_field"] == "button_state")
+  |> filter(fn: (r) => r["_value"] == "PRESSED")
+  |> count()
+  |> map(fn: (r) => ({ r with _measurement: "PRESSED", _value: r._value }))  // Dodavanje oznake "PRESSED"
+
+released_count = from(bucket: "sensor_data")
+  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+  |> filter(fn: (r) => r["topic"] == "DS1")
+  |> filter(fn: (r) => r["_field"] == "button_state")
+  |> filter(fn: (r) => r["_value"] == "RELEASED")
+  |> count()
+  |> map(fn: (r) => ({ r with _measurement: "RELEASED", _value: r._value }))  // Dodavanje oznake "RELEASED"
+
+union(tables: [pressed_count, released_count])
+  |> group(columns: ["_measurement"])  // Grupisanje po oznakama "PRESSED" i "RELEASED"
+  |> yield(name: "result")  // Vraća rezultate sa oznakama
+
+2. Fetch all:  
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "DS1")
+
+--- DMS
+
+1. fetch all: 
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "DMS")
+
+--- DL 
+
+1. fetch all:
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "DL")
+
+--- DB 
+
+1. fetch all:
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "DB")
+
+--- DUS1  
+
+1. fetch all:
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "DUS1")
+
+--- RPIR1 
+
+1. fetch all:
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "RPIR1")
+
+
+--- RPIR2 
+
+1. fetch all:
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "RPIR2")
+
+--- DPIR1 
+
+1. fetch all:
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "DPIR1")
+
+--- RDHT1 
+
+1. fetch all:
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "RDHT1")
+
+--- RDHT2 
+
+1. fetch all:
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "RDHT2")
+
+--- DS2 
+
+1. fetch all:
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "DS2")
+
+--- DUS2  
+
+
+1. fetch all:
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "DUS2")
+
+--- DPIR2 
+
+1. fetch all:
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "DPIR2")
+
+--- GDHT  
+
+1. fetch all:
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "GDHT")
+
+--- GLCD  
+
+1. fetch all:
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "GLCD")
+
+--- GSG   
+
+1. fetch all:
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "GSG")
+
+--- RPIR3 
+
+1. fetch all:
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "RPIR3")
+
+--- RDHT3 
+
+1. fetch all:
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "RDHT3")
+
+--- RPIR4 
+
+1. fetch all:
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "RPIR4")
+
+--- RDHT4 
+
+1. fetch all:
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "RDHT4")
+
+--- BB    
+
+1. fetch all:
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "BB")
+
+--- B4SD  
+
+1. fetch all:
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "B4SD")
+
+--- BIR   
+
+1. fetch all:
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "BIR")
+
+--- BRGB  
+
+1. fetch all:
+
+from(bucket: "sensor_data")
+   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+   |> filter(fn: (r) => r["topic"] == "BGRB")
