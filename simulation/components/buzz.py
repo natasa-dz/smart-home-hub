@@ -4,7 +4,6 @@ import paho.mqtt.client as mqtt
 import json
 from simulators.buzz import run_buzzer_simulator
 
-
 def buzz_callback(state, mqtt_topic, daemon, simulated, device_name, pi):
     """Callback to process the buzzer state."""
     t = time.localtime()
@@ -20,8 +19,6 @@ def buzz_callback(state, mqtt_topic, daemon, simulated, device_name, pi):
     }
 
     daemon.add_data(message, mqtt_topic)
-
-
 
 def run_buzzer(settings, threads, stop_event, daemon):
         mqtt_topic = settings['topic']

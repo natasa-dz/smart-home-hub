@@ -1,159 +1,154 @@
 {
-
     "FLASK_PORT": 5000,
-
     "INFLUXDB": {
-        "URL":  "http://localhost:8086",
-        "TOKEN": "9SNIy2GXj55k9HVnsuiwm1I3sYxULokEG0OkZwOx6QE1qXsxTwHkTYX4YI3-IXlTTtgI8JBUeTiM-x6USfeyyg==",
-        "ORG": "IOT-gr3-team6", 
+        "URL": "http://localhost:8086",
+        "TOKEN": "cGiUjLiBHYb91wuA8yxn_aQzcwYNT4UrzRu41K3XC-Ut9a4K4KY3VFeLSgBvJ6uHcZTcqQn9xJH71VBUFDoayA==",
+        "ORG": "IOT-gr3-team6",
         "BUCKET": "sensor_data"
     },
-
-
-
     "BATCH_INTERVAL": 5,
-
     "MQTT": {
         "host": "localhost",
         "port": 1883,
         "qos": 1
     },
-
-
     "DMS": {
         "simulated": true,
         "pin": 15,
         "name": "DMS",
-        "topic" : "DMS",
-        "pi":1
+        "topic": "DMS",
+        "pi": 1
     },
-   "RDHT1": {
+    "RDHT1": {
         "simulated": true,
         "pin": 17,
         "name": "RDHT1",
-        "topic" : "RDHT1",
-        "pi":1
+        "topic": "RDHT1",
+        "pi": 1
     },
-   "RDHT2": {
+    "RDHT2": {
         "simulated": true,
         "pin": 1,
         "name": "RDHT2",
-        "topic" : "RDHT2",
-        "pi":1
+        "topic": "RDHT2",
+        "pi": 1
     },
-   "RPIR1": {
+    "RPIR1": {
         "simulated": true,
         "pin": 18,
         "name": "RPIR1",
-        "topic" : "RPIR1",
-        "pi":1
+        "topic": "RPIR1",
+        "pi": 1
     },
-   "RPIR2": {
+    "RPIR2": {
         "simulated": true,
         "pin": 27,
         "name": "RPIR2",
-        "topic" : "RPIR2",
-        "pi":1
+        "topic": "RPIR2",
+        "pi": 1
     },
     "DPIR1": {
         "simulated": true,
         "pin": 22,
         "name": "DPIR1",
-        "topic" : "DPIR1",
-        "pi":1
+        "topic": "DPIR1",
+        "pi": 1
     },
     "DMS1": {
         "simulated": true,
-        "rows": [25, 8, 7, 1],
-        "columns": [12, 16, 20, 21],
+        "rows": [
+            25,
+            8,
+            7,
+            1
+        ],
+        "columns": [
+            12,
+            16,
+            20,
+            21
+        ],
         "name": "DMS1",
-        "topic" : "DMS1",
-        "pi":1
+        "topic": "DMS1",
+        "pi": 1
     },
     "DB": {
         "simulated": true,
         "pin": 24,
         "name": "DB",
-        "topic" : "DB",
-        "pi":1
+        "topic": "DB",
+        "pi": 1
     },
     "DUS1": {
         "simulated": true,
         "trigger_pin": 5,
         "echo_pin": 6,
         "name": "DUS1",
-        "topic" : "DUS1",
-        "pi":1
+        "topic": "DUS1",
+        "pi": 1
     },
     "DL": {
         "simulated": true,
         "pin": 12,
         "name": "DL",
-        "topic" : "DL",
-        "pi":1
+        "topic": "DL",
+        "pi": 1
     },
     "DS1": {
         "simulated": true,
         "pin": 25,
         "name": "DS1",
-        "topic" : "DS1",
-        "pi":1
+        "topic": "DS1",
+        "pi": 1
     },
-
-
-
     "DS2": {
         "simulated": true,
         "port_button": 18,
         "name": "DS2",
-        "topic" : "DS2",
+        "topic": "DS2",
         "pi": 2
     },
-
     "DUS2": {
         "simulated": true,
         "pi": 2,
         "name": "DUS2",
-        "topic" : "DUS2",
+        "topic": "DUS2",
         "trig": 23,
         "echo": 24
     },
-
     "DPIR2": {
         "simulated": true,
         "pin": 23,
         "name": "DPIR2",
-        "topic" : "DPIR2",
+        "topic": "DPIR2",
         "pi": 2
     },
-
     "GDHT": {
         "simulated": true,
         "pin": 17,
         "name": "GDHT",
-        "topic" : "GDHT",
+        "topic": "GDHT",
         "pi": 2
     },
-
     "GLCD": {
         "simulated": true,
         "pin": 23,
         "name": "GLCD",
-        "topic" : "GLCD",
+        "topic": "GLCD",
         "pi": 2
     },
     "GSG": {
         "simulated": true,
         "pin": 23,
         "name": "GSG",
-        "topic" : "GSG",
+        "topic": "GSG",
         "pi": 2
     },
     "RPIR3": {
         "simulated": true,
         "pin": 18,
         "name": "RPIR3",
-        "topic" : "RPIR3",
+        "topic": "RPIR3",
         "pi": 2
     },
     "RDHT3": {
@@ -161,21 +156,20 @@
         "pin": 17,
         "pi": 2,
         "name": "RDHT3",
-        "topic" : "RDHT3"
+        "topic": "RDHT3"
     },
-
-
     "B4SD": {
         "simulated": true,
         "name": "B4SD",
-        "topic" : "B4SD",
-        "pi": 3
+        "topic": "B4SD",
+        "pi": 3,
+        "show_clock": true
     },
     "RPIR4": {
         "simulated": true,
         "pin": 18,
         "name": "RPIR4",
-        "topic" : "RPIR4",
+        "topic": "RPIR4",
         "pi": 3
     },
     "RDHT4": {
@@ -183,26 +177,26 @@
         "pin": 17,
         "pi": 3,
         "name": "RDHT4",
-        "topic" : "RDHT4"
+        "topic": "RDHT4"
     },
     "BB": {
         "simulated": true,
         "name": "BB",
-        "topic" : "BB",
+        "topic": "BB",
         "pi": 3,
         "pin": 18
     },
     "BIR": {
         "simulated": true,
         "name": "BIR",
-        "topic" : "BIR",
+        "topic": "BIR",
         "pi": 3,
         "pin": 18
     },
     "BRGB": {
         "simulated": true,
         "name": "BRGB",
-        "topic" : "BRGB",
+        "topic": "BRGB",
         "pi": 3,
         "pin": 18
     }

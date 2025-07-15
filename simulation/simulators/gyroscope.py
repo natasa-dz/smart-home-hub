@@ -2,7 +2,7 @@ import time
 import random
 import threading
 
-def run_gyroscope_simulation(delay, callback, stop_event, mqtt_topic, daemon, device_name, pi):
+def run_gyroscope_simulation(delay, callback, stop_event, mqtt_topic, daemon, device_name, pi, alarm_manager = None):
     """
     Simulate gyroscope and accelerometer readings in a loop.
 
@@ -28,7 +28,7 @@ def run_gyroscope_simulation(delay, callback, stop_event, mqtt_topic, daemon, de
         }
 
         # Trigger the callback with the simulated data
-        callback(gyro_data, accel_data, mqtt_topic, daemon, True, device_name, pi)
+        callback(gyro_data, accel_data, mqtt_topic, daemon, True, device_name, pi, alarm_manager)
 
         # Wait before the next simulated reading
         time.sleep(delay)

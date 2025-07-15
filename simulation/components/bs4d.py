@@ -25,8 +25,9 @@ def run_segments(settings, threads, stop_event, daemon):
     mqtt_topic = settings['topic']
     device_name = settings['name']
     pi = settings['pi']
+    show_clock = settings.get("show_clock", False)
     if settings['simulated']:
-        bs4d_thread = threading.Thread(target=run_segment_simulation, args=(2, segment_callback, stop_event, mqtt_topic, daemon, device_name, pi))
+        bs4d_thread = threading.Thread(target=run_segment_simulation, args=(2, segment_callback, stop_event, mqtt_topic, daemon, device_name, pi, show_clock))
         bs4d_thread.start()
         threads.append(bs4d_thread)
     else:

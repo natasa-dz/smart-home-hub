@@ -1,6 +1,6 @@
 import random
 import time
-
+from state.buzzer_state import is_alarm_active, get_buzzer_mode
 
 def run_buzzer_simulator(delay, callback, stop_event, mqtt_topic, daemon, device_name, pi):
     """
@@ -11,14 +11,22 @@ def run_buzzer_simulator(delay, callback, stop_event, mqtt_topic, daemon, device
         callback (function): Function to handle buzzer state changes.
         stop_event (threading.Event): Event to stop the simulation loop.
     """
-    states = ["ON", "OFF"]
-
+    last_state = None
     while not stop_event.is_set():
-        # Randomly pick a state for simulation
-        state = random.choice(states)
+        mode = get_buzzer_mode()
 
-        # Invoke the callback to handle the simulated state
-        callback(state, mqtt_topic, daemon, True, device_name, pi)
+        if mode == "random":
+            state = random.choice(["ON", "OFF"])
+        elif mode == "manual":
+            active = is_alarm_active()
+            state = "ON" if active else "OFF"
+            print("🚨 Alarm TRIGGERED — Buzzer state:", state)
+        else:
+            state = "OFF"
 
-        # Wait for the next cycle
+        if state != last_state:
+            callback(state, mqtt_topic, daemon, True, device_name, pi)
+            last_state = state
+
         time.sleep(delay)
+

@@ -15,10 +15,10 @@ def generate_values(initial_temp=25, initial_humidity=20):
         yield humidity, temperature
 
 
-def run_dht_simulator(delay, callback, stop_event, mqtt_topic, daemon, device_name, pi):
+def run_dht_simulator(delay, callback, stop_event, mqtt_topic, daemon, device_name, pi, env_handler = None):
     for h, t in generate_values():
         time.sleep(delay)  # Delay between readings (adjust as needed)
         code = "GSM"
-        callback(h, t, code, mqtt_topic, daemon, True, device_name, pi)
+        callback(h, t, code, mqtt_topic, daemon, True, device_name, pi, env_handler)
         if stop_event.is_set():
             break

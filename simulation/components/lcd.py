@@ -5,7 +5,7 @@ from simulators.lcd import run_lcd_simulation
 import paho.mqtt.client as mqtt
 
 
-def lcd_callback(state, mqtt_topic, daemon, simulated, device_name, pi):
+def lcd_callback(state, mqtt_topic, daemon, simulated, device_name, pi, env_handler = None):
     """
     Callback to process the button (door sensor) state and send it via MQTT.
 
@@ -17,7 +17,6 @@ def lcd_callback(state, mqtt_topic, daemon, simulated, device_name, pi):
     t = time.localtime()
     timestamp = time.strftime('%Y-%m-%d %H:%M:%S', t)
     
-    # Prepare the message payload
     message = {
         "timestamp": timestamp,
         "state": state,
@@ -25,17 +24,18 @@ def lcd_callback(state, mqtt_topic, daemon, simulated, device_name, pi):
         "device": device_name,
         "pi": pi
     }
-    
+
+    message = env_handler.handle_lcd(message)
     daemon.add_data(message, mqtt_topic)
 
 
 
-def run_lcd(settings, threads, stop_event, daemon):
+def run_lcd(settings, threads, stop_event, daemon, env_handler = None):
     mqtt_topic = settings['topic']
     device_name = settings['name']
     pi = settings['pi']
     if settings['simulated']:
-        lcd_thread = threading.Thread(target=run_lcd_simulation, args=(2, lcd_callback, stop_event, mqtt_topic, daemon, device_name, pi))
+        lcd_thread = threading.Thread(target=run_lcd_simulation, args=(2, lcd_callback, stop_event, mqtt_topic, daemon, device_name, pi, env_handler))
         lcd_thread.start()
         threads.append(lcd_thread)
     else:

@@ -1,7 +1,7 @@
 import random
 import time
 
-def run_button_simulator(delay, callback, stop_event, mqtt_topic, daemon, device_name, pi):
+def run_button_simulator(delay, callback, stop_event, mqtt_topic, daemon, device_name, pi, alarm_handler = None):
     """
     Simulates the door sensor (button) behavior by cycling through OPEN and CLOSED states.
 
@@ -17,9 +17,12 @@ def run_button_simulator(delay, callback, stop_event, mqtt_topic, daemon, device
     while not stop_event.is_set():
         # Randomly pick a state for simulation
         button_state = random.choice(list(states.keys()))
+        
+        # simulate ALARM state
+        #button_state = "PRESSED" 
         door_state = states[button_state]
         # Invoke the callback to handle the simulated state
-        callback(button_state,door_state, mqtt_topic, daemon, True, device_name, pi)
+        callback(button_state,door_state, mqtt_topic, daemon, True, device_name, pi, alarm_handler)
 
         # Wait for the next cycle
         time.sleep(delay)

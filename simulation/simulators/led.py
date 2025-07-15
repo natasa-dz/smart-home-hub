@@ -1,25 +1,24 @@
 import random
 import time
+from state.led_state import get_led_mode, is_led_triggered
 
 def run_led_simulator(delay, callback, stop_event, mqtt_topic, daemon, device_name, pi):
     """
-    Simulates the LED light behavior based on the door state.
-
-    Args:
-        delay (int): Delay between each simulation step (in seconds).
-        callback (function): Function to update the LED state.
-        stop_event (threading.Event): Event to stop the simulation loop.
+    Simulates the LED light behavior with auto/manual modes and 10s duration when triggered manually.
     """
-    # Simulated door states (cycling between OPEN and CLOSED)
-    states = ["OPEN", "CLOSED"]
+    states = ["ON", "OFF"]
+    last_state = None
 
-    # Infinite loop simulating sensor state changes
     while not stop_event.is_set():
-        # Randomly pick a state for simulation
-        door_state = random.choice(states)
+        mode = get_led_mode()
+        if mode == "manual":
+            led_state_value = "ON" if is_led_triggered() else "OFF"
+        else:
+            led_state_value = random.choice(states)
 
-        # Invoke the callback to process the current state
-        callback(door_state, mqtt_topic, daemon, True, device_name, pi)
+        if led_state_value != last_state:
+            callback(led_state_value, mqtt_topic, daemon, True, device_name, pi)
+            last_state = led_state_value
 
-        # Wait for the specified delay before the next state
         time.sleep(delay)
+

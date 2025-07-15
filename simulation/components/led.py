@@ -5,23 +5,22 @@ import json
 from simulators.led import run_led_simulator
 
 
-def led_callback(door_state, mqtt_topic, daemon, simulated, device_name, pi):
+def led_callback(led_state, mqtt_topic, daemon, simulated, device_name, pi):
     t = time.localtime()
     timestamp = time.strftime('%Y-%m-%d %H:%M:%S', t)
 
-    led_state = "ON" if door_state == "OPEN" else "OFF"
+   # led_state = "ON" if door_state == "OPEN" else "OFF"
 
     message = {
         "timestamp": timestamp,
         "led_state": led_state,
-        "door_state": door_state,
+        # "door_state": door_state,
         "simulated": simulated,
         "device": device_name,
         "pi": pi
     }
 
     daemon.add_data(message, mqtt_topic)
-
 
 
 def run_led(settings, threads, stop_event, daemon):
