@@ -15,6 +15,7 @@ def keypad_callback(key, mqtt_topic, daemon, simulated, device_name, pi, alarm_m
 
     t = time.localtime()
     timestamp = time.strftime('%Y-%m-%d %H:%M:%S', t)
+    
     message = {
         "timestamp": timestamp,
         "key": key,
@@ -22,6 +23,7 @@ def keypad_callback(key, mqtt_topic, daemon, simulated, device_name, pi, alarm_m
         "device": device_name,
         "pi": pi
     }
+
     if mode == "pin" and alarm_manager is not None:
 
         if key.isdigit():
@@ -38,6 +40,8 @@ def keypad_callback(key, mqtt_topic, daemon, simulated, device_name, pi, alarm_m
         elif key == "#":
             print("🔁 Resetting PIN input.")
             pin_buffer.clear()
+    else:
+        pass
 
 
     daemon.add_data(message, mqtt_topic)

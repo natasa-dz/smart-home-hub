@@ -1,7 +1,5 @@
 import threading
 import time
-import paho.mqtt.client as mqtt
-import json
 from simulators.dht import run_dht_simulator
 
 

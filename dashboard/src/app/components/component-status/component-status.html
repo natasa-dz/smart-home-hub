@@ -1,0 +1,23 @@
+<div class="status-container">
+  <h2>Component Status</h2>
+
+  <div class="form-group">
+    <label>Select Room:</label>
+    <select [(ngModel)]="selectedRoom">
+      <option value="">-- Select Room --</option>
+      <option *ngFor="let room of rooms" [value]="room">{{ room }}</option>
+    </select>
+  </div>
+
+  <div class="form-group" *ngIf="selectedRoom">
+    <label>Select Component:</label>
+    <select [(ngModel)]="selectedComponent">
+      <option value="">-- Select Component --</option>
+      <option *ngFor="let comp of componentsForRoom" [value]="comp">{{ comp }}</option>
+    </select>
+  </div>
+
+  <div *ngIf="grafanaUrl" class="iframe-wrapper">
+    <iframe [src]="grafanaUrl | safe" width="100%" height="400" frameborder="0"></iframe>
+  </div>
+</div>

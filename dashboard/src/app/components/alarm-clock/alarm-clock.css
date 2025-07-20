@@ -1,0 +1,67 @@
+.alarm-clock-container {
+  background: linear-gradient(175deg, rgba(255, 87, 34, 0.89), rgba(253, 191, 12, 0.93));
+  backdrop-filter: blur(16px); /* stakleni efekat */
+  -webkit-backdrop-filter: blur(16px);
+  color: white;
+  padding: 2rem;
+  border-radius: 16px;
+  font-family: 'Inter', 'TikTok Sans', sans-serif;
+  max-width: 500px;
+  margin: 2rem auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.alarm-clock-container h2 {
+  text-align: center;
+  color: white;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+input[type="time"] {
+  background-color: #e54c1e;
+  border: none;
+  padding: 0.5rem;
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+}
+
+.btn-row {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+button {
+  padding: 0.6rem 1.4rem;
+  background: linear-gradient(to right, #ff8a00, #e52e71);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+}
+
+button:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.status {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 1rem;
+}

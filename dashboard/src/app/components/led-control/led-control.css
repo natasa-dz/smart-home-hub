@@ -1,0 +1,109 @@
+.brgb-container {
+  background: linear-gradient(175deg, rgba(255, 87, 34, 0.89), rgba(253, 191, 12, 0.93));
+  backdrop-filter: blur(16px); /* stakleni efekat */
+  -webkit-backdrop-filter: blur(16px);
+  padding: 2rem;
+  border-radius: 16px;
+  color: white;
+  width: 100%;
+  max-width: 500px;
+  font-family: 'Inter', 'TikTok Sans', sans-serif;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.page-wrapper {
+  text-align: center;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 10vh;
+  padding: 2rem;
+}
+
+
+.form-group {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* ovo centriranje rešava tvoj problem */
+  gap: 0.5rem;
+}
+
+
+
+input[type="checkbox"] {
+  width: 50px;
+  height: 26px;
+  appearance: none;
+  background: #ccc;
+  border-radius: 13px;
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.3s ease;
+}
+
+input[type="checkbox"]::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+input[type="checkbox"]:checked {
+  background: #ff5722;
+}
+
+input[type="checkbox"]:checked::before {
+  transform: translateX(24px);
+}
+
+.btn-row button {
+  padding: 0.6rem 1.6rem;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(to right, #ff8a00, #e52e71);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-row button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+
+.form-group.row-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+}
+
+
+
+
+input[type="color"] {
+  border: #e54c1e;
+  width: 70px;
+  height: 40px;
+  padding: 4px;
+  border-radius: 10px;
+  cursor: pointer;
+  background-color: #fff;
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+
+
+

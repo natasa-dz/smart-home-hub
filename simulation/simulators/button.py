@@ -11,17 +11,16 @@ def run_button_simulator(delay, callback, stop_event, mqtt_topic, daemon, device
         stop_event (threading.Event): Event to stop the simulation loop.
     """
     states = {
-        "PRESSED": "OPEN",  # Map button states to door states
+        "PRESSED": "OPEN",
         "RELEASED": "CLOSED"
     }
     while not stop_event.is_set():
-        # Randomly pick a state for simulation
-        button_state = random.choice(list(states.keys()))
+        #button_state = random.choice(list(states.keys()))
         
         # simulate ALARM state
-        #button_state = "PRESSED" 
+        button_state = "PRESSED" 
         door_state = states[button_state]
-        # Invoke the callback to handle the simulated state
+        
         callback(button_state,door_state, mqtt_topic, daemon, True, device_name, pi, alarm_handler)
 
         # Wait for the next cycle

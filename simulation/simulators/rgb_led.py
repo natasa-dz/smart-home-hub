@@ -1,5 +1,4 @@
 import time
-import random
 from state.rgb_led_state import led_state
 
 def run_rgb_led_loop_simulator(delay, callback, stop_event, mqtt_topic, daemon, device_name, pi):
@@ -20,7 +19,7 @@ def run_rgb_led_loop_simulator(delay, callback, stop_event, mqtt_topic, daemon, 
         {"r": 0, "g": 255, "b": 255},
         {"r": 255, "g": 0, "b": 255},
         {"r": 255, "g": 255, "b": 255},
-        {"r": 0, "g": 0, "b": 0}  # OFF
+        {"r": 0, "g": 0, "b": 0}
     ]
 
     i = 0

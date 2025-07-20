@@ -20,8 +20,8 @@ class AlarmManager:
         self.threads = threads
         self.stop_event = stop_event
 
-        self.open_timers = {}     # e.g., { "DS1": timer, "DS2": timer }
-        self.open_states = {}     # e.g., { "DS1": "PRESSED" }
+        self.open_timers = {}     
+        self.open_states = {} 
 
     def handle_empty_motion(self, sensor_name):
         with self.lock:
@@ -88,10 +88,14 @@ class AlarmManager:
                 threading.Timer(5, check_pin_timeout).start()
 
     def _start_alarm(self):
+
+        self.alarm_active = True
         self.alarm_triggered = True
-        self._log_state("ALARM_TRIGGERED")
+        print("ALARM ACTIVE/TRIGGERED: ", self.alarm_active, "/ ", self.alarm_triggered)
+        set_alarm_active(True)  
         set_buzzer_mode("manual")    
-        set_alarm_active(True)         
+
+        self._log_state("ALARM_TRIGGERED")
         
         print("🚨 Alarm TRIGGERED — Buzzers activated.")
 
@@ -100,6 +104,7 @@ class AlarmManager:
         set_alarm_active(False)
 
         self.alarm_triggered = False
+        self.alarm_active = False
 
         print("🛑 Alarm STOPPED — Buzzers deactivated.")
 

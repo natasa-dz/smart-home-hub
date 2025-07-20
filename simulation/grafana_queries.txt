@@ -38,11 +38,14 @@ from(bucket: "sensor_data")
 
 --- DL 
 
-1. fetch all:
+1. fetch current led state:
 
 from(bucket: "sensor_data")
-   |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
-   |> filter(fn: (r) => r["topic"] == "DL")
+  |> range(start: -5m)
+  |> filter(fn: (r) => r["_field"] == "led_state")
+  |> filter(fn: (r) => r["topic"] == "DL")
+  |> last()
+
 
 --- DB 
 

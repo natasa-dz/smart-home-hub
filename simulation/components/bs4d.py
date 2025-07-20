@@ -1,7 +1,6 @@
 import time
 import threading 
 from simulators.b4sd import run_segment_simulation
-import random
 
 def segment_callback(number, mqtt_topic, daemon, simulated, device_name, pi):
 

@@ -1,6 +1,5 @@
 import threading
 import time
-import json
 from simulators.rgb_led import run_rgb_led_loop_simulator
 from state.rgb_led_state import led_state
 
@@ -27,49 +26,30 @@ def rgb_led_callback(color_rgb, mqtt_topic, daemon, simulated, device_name, pi):
     daemon.add_data(message, mqtt_topic)
 
 
-def handle_mqtt_rgb_message(msg, daemon, pi):
-    try:
-        payload = json.loads(msg.payload.decode())
+def apply_rgb_control(color_dict, state_str, daemon, pi):
+    led_state["external_control"] = True
+    led_state["on"] = state_str.upper() == "ON"
+    led_state["color"] = color_dict if led_state["on"] else {"r": 0, "g": 0, "b": 0}
 
-        timestamp = time.strftime('%Y-%m-%d %H:%M:%S')
-        state = led_state["on"]
+    timestamp = time.strftime('%Y-%m-%d %H:%M:%S')
+    message = {
+        "timestamp": timestamp,
+        "state": "ON" if led_state["on"] else "OFF",
+        "color": led_state["color"],
+        "simulated": True,
+        "device": "BRGB",
+        "pi": pi
+    }
+    daemon.add_data(message, "BRGB")
 
-        if "state" in payload:
-            led_state["on"] = payload["state"].upper() == "ON"
-            led_state["external_control"] = True
-            print(f"💡 RGB LED turned {'ON' if led_state['on'] else 'OFF'}")
 
-        if "color" in payload:
-            led_state["color"] = payload["color"]
-            led_state["external_control"] = True
-            r, g, b = led_state["color"].values()
-            print(f"🎨 Color set to R={r}, G={g}, B={b}")
-
-        # Send one unified message
-        message = {
-            "timestamp": timestamp,
-            "state": "ON" if led_state["on"] else "OFF",
-            "color": led_state["color"],
-            "simulated": True,
-            "device": "BRGB",
-            "pi": pi
-        }
-
-        daemon.add_data(message, "BRGB")
-
-    except Exception as e:
-        print(f"❌ Error handling RGB message: {e}")
+def reset_rgb_control():
+    led_state["external_control"] = False
 
 def run_rgb_led(settings, threads, stop_event, daemon, mqtt_client):
     mqtt_topic = settings['topic']
     device_name = settings['name']
     pi = settings['pi']
-
-    def on_message(client, userdata, msg):
-        handle_mqtt_rgb_message(msg, daemon, pi)
-
-    mqtt_client.subscribe("BRGB")
-    mqtt_client.message_callback_add("BRGB", on_message)
 
     if settings['simulated']:
         rgb_led_thread = threading.Thread(

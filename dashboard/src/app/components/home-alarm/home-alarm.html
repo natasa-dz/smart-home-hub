@@ -1,0 +1,17 @@
+<div class="alarm-clock-container">
+  <h2> Alarm Settings</h2>
+
+  <div class="form-group">
+    <label for="alarmTime">Enter PIN:</label>
+    <input id="alarmTime" type="password" maxlength="4" placeholder="****" [(ngModel)]="pin"  />
+  </div>
+
+  <div class="btn-row">
+    <button (click)="submitPin()">Submit</button>
+
+  </div>
+  <div class="status">
+    <strong *ngIf="alarmTriggered">🚨 ALARM TRIGGERED</strong>
+    <strong *ngIf="!alarmTriggered && alarmActive">🔒 Alarm ON</strong>
+    <strong *ngIf="!alarmActive && !alarmTriggered">🔓 Alarm OFF</strong>  </div>
+</div>

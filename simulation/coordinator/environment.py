@@ -3,7 +3,6 @@ class EnvironmentDisplayHandler:
         self.latest_data = {}
 
     def handle_dht(self, message):
-        # Čuvamo poslednje podatke za pi ili device
         key = message.get("pi") or message.get("device")
         self.latest_data[key] = {
             "temperature": message.get("temperature"),

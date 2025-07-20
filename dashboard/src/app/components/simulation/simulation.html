@@ -1,0 +1,26 @@
+<div class="simulations-container">
+  <h2>🧪 Run Simulation</h2>
+
+  <div class="form-group">
+    <label for="room">Select Room:</label>
+    <select [(ngModel)]="selectedRoom" id="room">
+      <option value="">-- Choose Room --</option>
+      <option *ngFor="let room of rooms" [value]="room">{{ room }}</option>
+    </select>
+  </div>
+
+  <div *ngIf="selectedRoom" class="form-group">
+    <label for="component">Select Component:</label>
+    <select [(ngModel)]="selectedComponent" id="component">
+      <option value="">-- Choose Component --</option>
+      <option *ngFor="let comp of componentsByRoom[selectedRoom]" [value]="comp">
+        {{ comp }}
+      </option>
+    </select>
+  </div>
+
+  <div class="btn-row">
+    <button (click)="startSimulation()" [disabled]="!selectedComponent">▶️ Simulate Selected</button>
+    <button (click)="simulateAll()">🌐 Simulate All</button>
+  </div>
+</div>

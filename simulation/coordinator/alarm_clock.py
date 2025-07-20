@@ -1,10 +1,12 @@
 import time
 import threading
 from state.alarm_clock_state import set_alarm_active, is_alarm_active, get_alarm_time
-
+from state.buzzer_state import set_buzzer_mode
 class AlarmClockManager:
     def __init__(self):
         self._running = False
+        self._alarm_triggered_today = False
+        self._last_triggered_date = None
 
     def start(self):
         if self._running:
@@ -15,25 +17,26 @@ class AlarmClockManager:
     def _loop(self):
         while self._running:
             now = time.strftime('%H:%M')
+            today = time.strftime('%Y-%m-%d')
             target = get_alarm_time()
+            print("Target: ", target, ", Now: ", now, ", is active: ", is_alarm_active())
             if target and now == target and not is_alarm_active():
-                self._trigger_alarm()
+                if not self._alarm_triggered_today or self._last_triggered_date != today:
+                    self._trigger_alarm()
+                    self._alarm_triggered_today = True
+                    self._last_triggered_date = today
             time.sleep(5)
 
     def _trigger_alarm(self):
         print("⏰ Budilnik aktiviran!")
         set_alarm_active(True)
-        self._blink_display()          # Počni da trepće
-
+        set_buzzer_mode("manual")
+        
     def stop_alarm(self):
         print("🛑 Budilnik ugašen.")
         set_alarm_active(False)
 
-    def _blink_display(self):
-        def blink():
-            while is_alarm_active():
-                self.display_control_fn("WAKE", True)
-                time.sleep(0.5)
-                self.display_control_fn("", False)
-                time.sleep(0.5)
-        threading.Thread(target=blink, daemon=True).start()
+    def reset_alarm_flag(self):
+        """Poziva se kada korisnik postavi novo vreme."""
+        self._alarm_triggered_today = False
+        self._last_triggered_date = None    

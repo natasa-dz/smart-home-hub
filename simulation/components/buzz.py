@@ -1,7 +1,5 @@
 import threading
 import time
-import paho.mqtt.client as mqtt
-import json
 from simulators.buzz import run_buzzer_simulator
 
 def buzz_callback(state, mqtt_topic, daemon, simulated, device_name, pi):

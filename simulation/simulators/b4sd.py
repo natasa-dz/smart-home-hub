@@ -2,6 +2,7 @@ import time
 import random
 from datetime import datetime
 from state.alarm_clock_state import is_alarm_active
+
 numbers = {
     0: [True, True, True, True, True, True, False],
     1: [False, True, True, False, False, False, False],
@@ -35,7 +36,7 @@ def run_segment_simulation(delay, callback, stop_event, mqtt_topic, daemon, devi
                 print(f"⏰ [B4SD] Display ON (clock): {time_digits}")
             else:
                 number = {i: [False]*7 for i in range(4)}
-                print(f"⏰ [B4SD] Display OFF")
+                print(f"⏰ [B4SD] Budilnik - prikaz OFF")
             display_on = not display_on
 
         elif show_clock:

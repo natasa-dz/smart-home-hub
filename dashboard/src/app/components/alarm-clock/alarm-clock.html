@@ -1,0 +1,18 @@
+<div class="alarm-clock-container">
+  <h2>⏰ Alarm Clock Settings</h2>
+
+  <div class="form-group">
+    <label for="alarmTime">Set Alarm Time:</label>
+    <input id="alarmTime" type="time" [(ngModel)]="alarmTime" />
+  </div>
+
+  <div class="btn-row">
+    <button (click)="setAlarm()" [disabled]="!alarmTime">Set Alarm</button>
+    <button (click)="stopAlarm()">Stop Alarm</button>
+  </div>
+
+  <div class="status">
+    <p><strong>Alarm Status:</strong> {{ alarmActive ? '🟢 Active' : '🔴 Inactive' }}</p>
+    <p *ngIf="lastSetTime"><strong>Last Set Time:</strong> {{ lastSetTime }}</p>
+  </div>
+</div>

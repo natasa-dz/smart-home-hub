@@ -1,0 +1,29 @@
+<div class="page-wrapper">
+  <div class="brgb-container">
+    <h2>🎨 BRGB LED Control</h2>
+
+    <!-- ON/OFF Toggle -->
+    <div class="form-group">
+      <label>
+        <input type="checkbox" [(ngModel)]="isOn"/>
+        <span>Turn LED {{ isOn ? 'ON' : 'OFF' }}</span>
+      </label>
+    </div>
+
+    <!-- Color Picker -->
+    <div class="form-group row-group">
+      <label for="colorPicker">Select Color:</label>
+      <input
+        id="colorPicker"
+        type="color"
+        [(ngModel)]="selectedColor"
+        [disabled]="!isOn"
+      />
+    </div>
+
+    <!-- Apply Button -->
+    <div class="btn-row">
+      <button (click)="sendCommand()">Apply Color</button>
+    </div>
+  </div>
+</div>
