@@ -1,6 +1,7 @@
 import time
 import threading 
 from simulators.b4sd import run_segment_simulation
+import json
 
 def segment_callback(number, mqtt_topic, daemon, simulated, device_name, pi):
 
@@ -10,7 +11,7 @@ def segment_callback(number, mqtt_topic, daemon, simulated, device_name, pi):
     # Prepare the message payload
     message = {
         "timestamp": timestamp,
-        "number": number,
+        "number": json.dumps(number),
         "simulated": simulated,
         "device": device_name,
         "pi": pi

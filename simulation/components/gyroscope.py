@@ -1,6 +1,5 @@
 import threading
 import time
-import json
 from simulators.gyroscope import run_gyroscope_simulation
 import paho.mqtt.client as mqtt
 
@@ -10,11 +9,14 @@ def gyroscope_callback(gyro_data, accel_data, mqtt_topic, daemon, simulated, dev
     t = time.localtime()
     timestamp = time.strftime('%Y-%m-%d %H:%M:%S', t)
     
-    # Prepare the message payload
     message = {
         "timestamp": timestamp,
-        "gyro_data": gyro_data,
-        "accel_data": accel_data,
+        "gyro_x": gyro_data.get("x", 0.0),
+        "gyro_y": gyro_data.get("y", 0.0),
+        "gyro_z": gyro_data.get("z", 0.0),
+        "accel_x": accel_data.get("x", 0.0),
+        "accel_y": accel_data.get("y", 0.0),
+        "accel_z": accel_data.get("z", 0.0),
         "simulated": simulated,
         "device": device_name,
         "pi": pi
