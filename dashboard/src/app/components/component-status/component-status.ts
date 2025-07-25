@@ -30,13 +30,13 @@ export class ComponentStatus {
     'GLCD': 15,
     'GSG': 16,
     'RPIR3': 17,
-    'RDHT3': 18,
-    'RPIR4': 19,
-    'RDHT4': 20,
-    'BB': 21,
-    'B4SD': 22,
-    'BIR': 23,
-    'BRGB': 24
+    'RDHT3': 24,
+    'RPIR4': 18,
+    'RDHT4': 19,
+    'BB': 20,
+    'B4SD': 21,
+    'BIR': 22,
+    'BRGB': 23
   };
 
 
