@@ -1,7 +1,6 @@
 import threading
 import time
 import paho.mqtt.client as mqtt
-import json
 from simulators.led import run_led_simulator
 
 

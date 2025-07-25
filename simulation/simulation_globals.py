@@ -39,7 +39,7 @@ daemon = get_singleton_daemon(mqtt_client, settings['BATCH_INTERVAL'])
 
 alarm_manager = AlarmManager("1234", mqtt_client, daemon, people_counter, settings, threads, stop_event)
 
-motion_handler = MotionEventHandler(mqtt_client, alarm_manager, people_counter)
+motion_handler = MotionEventHandler(mqtt_client, daemon=daemon, alarm_manager=alarm_manager, people_counter=people_counter)
 
 environment_handler = EnvironmentDisplayHandler()
 print("Environment handler: ", environment_handler)

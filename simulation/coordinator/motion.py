@@ -1,12 +1,14 @@
 from coordinator.distance import DistanceBuffer
 from state.led_state import set_led_mode, set_led_triggered
 import threading
-from components.led import led_callback 
+from components.led import led_callback
+
 class MotionEventHandler:
-    def __init__(self, mqtt_client, alarm_manager = None, people_counter=None):
+    def __init__(self, mqtt_client, daemon, alarm_manager = None, people_counter=None):
         self.mqtt = mqtt_client
         self.counter = people_counter
         self.alarm_manager = alarm_manager
+        self.daemon = daemon
         self.dus_buffers = {
             "DUS1": DistanceBuffer(),
             "DUS2": DistanceBuffer()
@@ -31,7 +33,7 @@ class MotionEventHandler:
             set_led_triggered(True)
 
             led_callback(
-                state="ON",
+                led_state="ON",
                 mqtt_topic="DL",
                 daemon=self.daemon,
                 simulated=True,
@@ -45,7 +47,7 @@ class MotionEventHandler:
                 set_led_triggered(False)
                 
                 led_callback(
-                    state="OFF",
+                    led_state="OFF",
                     mqtt_topic="DL",
                     daemon=self.daemon,
                     simulated=True,

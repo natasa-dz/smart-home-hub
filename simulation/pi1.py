@@ -94,7 +94,7 @@ if __name__ == "__main__":
 
     alarm_manager = AlarmManager(correct_pin, mqtt_client, daemon, people_counter, settings, threads, stop_event)
 
-    motion_handler = MotionEventHandler(mqtt_client, alarm_manager, people_counter)
+    motion_handler = MotionEventHandler(mqtt_client, alarm_manager, people_counter, daemon)
 
 
     daemon = get_singleton_daemon(mqtt_client, settings['BATCH_INTERVAL'])
