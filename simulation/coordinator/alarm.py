@@ -66,13 +66,20 @@ class AlarmManager:
 
     def handle_pin_entry(self, pin):
         self.last_pin_time = time.time()
+
         if pin == self.correct_pin:
-            if self.alarm_triggered or self.alarm_active:
+            if self.alarm_triggered:
+                print("🔐 Correct PIN entered — stopping triggered alarm.")
+                self.disarm_alarm()
+            elif self.alarm_active:
+                print("🔐 Correct PIN entered — deactivating armed alarm.")
                 self.disarm_alarm()
             else:
+                print("✅ Correct PIN entered — arming alarm with delay.")
                 self.arm_alarm()
         else:
             print("❌ Incorrect PIN entered.")
+
 
     def handle_door_event(self, sensor_name):
         with self.lock:

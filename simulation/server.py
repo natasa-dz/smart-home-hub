@@ -5,7 +5,7 @@ from settings import load_settings
 import json
 from simulation_globals import (
     settings, mqtt_client, threads, stop_event,
-    alarm_manager, motion_handler, environment_handler, daemon)
+    alarm_manager, motion_handler, environment_handler, daemon, alarm_clock_manager)
 from influxdb_client import Point
 from simulation_runner import handle_option, simulate_all
 from flask_cors import CORS
@@ -24,8 +24,6 @@ INFLUX_BUCKET = None
 INFLUX_URL = None
 INFLUX_TOKEN = None
 INFLUX_ORG = None
-
-alarm_clock_manager = AlarmClockManager()
 
 
 def initialize_server(settings, FLASK_PORT):
