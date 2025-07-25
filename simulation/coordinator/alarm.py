@@ -2,6 +2,7 @@ import threading
 import time
 from datetime import datetime
 from state.buzzer_state import set_buzzer_mode, set_alarm_active
+from components.buzz import buzz_callback
 
 class AlarmManager:
     def __init__(self, correct_pin, mqtt_client, daemon, people_counter, settings, threads, stop_event):
@@ -92,8 +93,26 @@ class AlarmManager:
         self.alarm_active = True
         self.alarm_triggered = True
         print("ALARM ACTIVE/TRIGGERED: ", self.alarm_active, "/ ", self.alarm_triggered)
+
         set_alarm_active(True)  
         set_buzzer_mode("manual")    
+
+        buzz_callback(
+        state="ON",
+        mqtt_topic="DB",
+        daemon=self.daemon,
+        simulated=True,
+        device_name="DB",
+        pi=1)
+
+        buzz_callback(
+        state="ON",
+        mqtt_topic="BB",
+        daemon=self.daemon,
+        simulated=True,
+        device_name="BB",
+        pi=1)
+
 
         self._log_state("ALARM_TRIGGERED")
         
@@ -102,6 +121,22 @@ class AlarmManager:
     def _stop_alarm(self):
         set_buzzer_mode("manual")
         set_alarm_active(False)
+
+        buzz_callback(
+        state="OFF",
+        mqtt_topic="DB",
+        daemon=self.daemon,
+        simulated=True,
+        device_name="DB",
+        pi=1)
+
+        buzz_callback(
+        state="OFF",
+        mqtt_topic="BB",
+        daemon=self.daemon,
+        simulated=True,
+        device_name="BB",
+        pi=1)
 
         self.alarm_triggered = False
         self.alarm_active = False
