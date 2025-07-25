@@ -1,7 +1,7 @@
 from coordinator.distance import DistanceBuffer
 from state.led_state import set_led_mode, set_led_triggered
 import threading
-
+from components.led import led_callback 
 class MotionEventHandler:
     def __init__(self, mqtt_client, alarm_manager = None, people_counter=None):
         self.mqtt = mqtt_client
@@ -26,12 +26,33 @@ class MotionEventHandler:
             self.alarm_manager.handle_empty_motion(pir_sensor)
 
         if pir_sensor == "DPIR1":
+            
             set_led_mode("manual")
             set_led_triggered(True)
+
+            led_callback(
+                state="ON",
+                mqtt_topic="DL",
+                daemon=self.daemon,
+                simulated=True,
+                device_name="DL",
+                pi=1
+            )
+
             print(f"Motion detected on DPIR1, 💡 LED turned ON for 10s")
 
             def turn_off_led():
-                set_led_triggered(False)    
+                set_led_triggered(False)
+                
+                led_callback(
+                    state="OFF",
+                    mqtt_topic="DL",
+                    daemon=self.daemon,
+                    simulated=True,
+                    device_name="DL",
+                    pi=1
+                )
+    
 
             threading.Timer(10, turn_off_led).start()
 
