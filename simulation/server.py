@@ -7,7 +7,7 @@ from simulation_globals import (
     settings, mqtt_client, threads, stop_event,
     alarm_manager, motion_handler, environment_handler, daemon)
 from influxdb_client import Point
-from simulation_runner import handle_option
+from simulation_runner import handle_option, simulate_all
 from flask_cors import CORS
 from state.alarm_clock_state import set_alarm_time
 from coordinator.alarm_clock import AlarmClockManager
@@ -110,6 +110,19 @@ def start_simulation():
 
     room = data.get("room")
     component = data.get("component")
+
+    if room == "ALL" or component == "ALL":
+        simulate_all(
+            daemon,
+            mqtt_client,
+            settings,
+            threads,
+            stop_event,
+            alarm_manager,
+            motion_handler,
+            environment_handler
+        )
+        return jsonify({"status": "success", "message": "Simulation for all components started."}), 200
 
     if not room or not component:
         return jsonify({"status": "error", "message": "Missing room or component"}), 400

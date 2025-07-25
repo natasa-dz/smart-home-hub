@@ -42,5 +42,5 @@ alarm_manager = AlarmManager("1234", mqtt_client, daemon, people_counter, settin
 motion_handler = MotionEventHandler(mqtt_client, alarm_manager, people_counter)
 
 environment_handler = EnvironmentDisplayHandler()
-
+print("Environment handler: ", environment_handler)
 alarm_clock_manager = AlarmClockManager()

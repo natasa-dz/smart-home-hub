@@ -40,6 +40,22 @@ export class SimulationComponent {
 
   simulateAll() {
     console.log(`🌐 Simulating all components in ${this.selectedRoom}`);
-    // Pozovi sve simulacije za selektovani PI
+
+    const payload = {
+      room: "ALL",
+      component: "ALL"
+    };
+
+    this.http.post('http://localhost:5000/start-simulation', payload).subscribe({
+      next: (response: any) => {
+        console.log('✅ All components simulation started:', response);
+        alert(response.message || 'Simulation started for all components.');
+      },
+      error: (error) => {
+        console.error('❌ Failed to start simulation:', error);
+        alert(error.error?.message || 'Failed to start simulation.');
+      }
+    });
   }
+
 }

@@ -27,18 +27,18 @@ def simulate_all(daemon, mqtt_client, settings, threads, stop_event, alarm_manag
         run_pir(settings.get('RPIR2', {}), threads, stop_event, daemon, False, motion_handler, alarm_manager)
         run_pir(settings.get('DPIR1', {}), threads, stop_event, daemon, True, motion_handler)
         run_button(settings.get('DS1', {}), threads, stop_event, daemon, alarm_manager)
-        #run_dht(settings.get('RDHT1', {}), threads, stop_event, daemon, env_handler=environment_handler)
-        #run_dht(settings.get('RDHT2', {}), threads, stop_event, daemon, env_handler=environment_handler)
+        run_dht(settings.get('RDHT1', {}), threads, stop_event, daemon, env_handler=environment_handler)
+        run_dht(settings.get('RDHT2', {}), threads, stop_event, daemon, env_handler=environment_handler)
         run_button(settings.get('DS2', {}), threads, stop_event, daemon, alarm_manager)
         run_uds(settings.get('DUS2', {}), threads, stop_event, daemon, motion_handler)
         run_pir(settings.get('DPIR2', {}), threads, stop_event, daemon, True, motion_handler)
-        #run_dht(settings.get('GDHT', {}), threads, stop_event, daemon, env_handler=environment_handler)
-        #run_lcd(settings.get('GLCD', {}), threads, stop_event, daemon, env_handler=environment_handler)
+        run_dht(settings.get('GDHT', {}), threads, stop_event, daemon, env_handler=environment_handler)
+        run_lcd(settings.get('GLCD', {}), threads, stop_event, daemon, env_handler=environment_handler)
         run_gyroscope(settings.get('GSG', {}), threads, stop_event, daemon, alarm_manager)
         run_pir(settings.get('RPIR3', {}), threads, stop_event, daemon, False, motion_handler, alarm_manager)
         run_dht(settings.get('RDHT3', {}), threads, stop_event, daemon, environment_handler)
         run_pir(settings.get('RPIR4', {}), threads, stop_event, daemon, False, motion_handler,  alarm_manager)
-        #run_dht(settings.get('RDHT4', {}), threads, stop_event, daemon, environment_handler)
+        run_dht(settings.get('RDHT4', {}), threads, stop_event, daemon, environment_handler)
         run_buzzer(settings.get('BB', {}), threads, stop_event, daemon)
         run_segments(settings.get('B4SD', {}), threads, stop_event, daemon)
         run_infrared(settings.get('BIR', {}), threads, stop_event, daemon, mqtt_client)
@@ -68,9 +68,9 @@ def handle_option(daemon,option, settings, threads, stop_event, mqtt_client, ala
     elif option == "8":
         run_button(settings.get('DS1', {}), threads, stop_event, daemon, alarm_manager)
     elif option == "9":
-        run_dht(settings.get('RDHT1', {}), threads, stop_event, daemon)
+        run_dht(settings.get('RDHT1', {}), threads, stop_event, daemon, environment_handler)
     elif option == "10":
-        run_dht(settings.get('RDHT2', {}), threads, stop_event, daemon)
+        run_dht(settings.get('RDHT2', {}), threads, stop_event, daemon, environment_handler)
     elif option == "11":
         run_button(settings.get('DS2', {}), threads, stop_event, daemon, alarm_manager)
     elif option == "12":
@@ -90,7 +90,7 @@ def handle_option(daemon,option, settings, threads, stop_event, mqtt_client, ala
     elif option == "19":
         run_pir(settings.get('RPIR4', {}), threads, stop_event, daemon, False, motion_handler,  alarm_manager)
     elif option == "20":
-        run_dht(settings.get('RDHT4', {}), threads, stop_event, daemon)
+        run_dht(settings.get('RDHT4', {}), threads, stop_event, daemon, environment_handler)
     elif option == "21":
         run_buzzer(settings.get('BB', {}), threads, stop_event, daemon)
     elif option == "22":
