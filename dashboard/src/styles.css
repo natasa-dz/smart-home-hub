@@ -2,5 +2,15 @@ body {
   font-family: 'Inter', sans-serif;
 }
 
+.page-wrapper {
+  background-image: url('/public/2273.jpg');
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  width: 100%;
+}
+
+
+
 
 
